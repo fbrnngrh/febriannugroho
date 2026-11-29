@@ -1,3 +1,9 @@
+<script lang="ts" module>
+  // when the last preview closed: sweeping along a row of links opens the next one instantly (warm tooltips)
+  let lastClose = 0;
+  const WARM_MS = 300;
+</script>
+
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { goto } from "$app/navigation";
@@ -42,6 +48,11 @@
   let originX = $state(0);
   let width = $state(CARD_W.text);
   const open = $derived((hover || focus) && !dismissed);
+  let warm = $state(false);
+  $effect(() => {
+    if (!open) return;
+    return () => (lastClose = performance.now());
+  });
   const showImage = $derived(!!image && !imageFailed);
   const id = $props.id();
 
@@ -64,6 +75,7 @@
 
   function show(via: "hover" | "focus") {
     place();
+    warm = !open && performance.now() - lastClose < WARM_MS;
     dismissed = false;
     if (via === "hover") hover = true;
     else focus = true;
@@ -107,6 +119,7 @@
     {id}
     role="tooltip"
     data-open={open}
+    data-warm={open && warm}
     data-side={side}
     style:--left="{left}px"
     style:--origin-x="{originX}px"
@@ -155,9 +168,12 @@
     opacity: 0;
     scale: 0.97;
     pointer-events: none;
+    /* translate and rotate too: a card left mid-entrance settles level instead of snapping */
     transition:
       opacity 150ms var(--ease-out),
       scale 150ms var(--ease-out),
+      translate 150ms var(--ease-out),
+      rotate 150ms var(--ease-out),
       display 150ms allow-discrete;
   }
   .preview[data-side="bottom"] { bottom: auto; top: calc(100% + 8px); transform-origin: var(--origin-x) top; }
@@ -180,6 +196,8 @@
   @starting-style {
     .preview[data-open="true"] { opacity: 0; scale: 0.97; }
   }
+  /* the next card along a row: no entrance, the first one already announced the pattern */
+  .preview[data-warm="true"] { transition-duration: 0ms; }
   /* the twist: the card rises out of the link with a slight tilt that settles level */
   @media (prefers-reduced-motion: no-preference) {
     @starting-style {

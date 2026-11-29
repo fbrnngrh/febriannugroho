@@ -128,7 +128,8 @@
     background: var(--cover-bg);
     box-shadow: var(--shadow-ring-1);
     overflow: hidden;
-    transition: box-shadow 200ms var(--ease-out);
+    /* scale here too: touch tablets get the press, which the hover-only transition below never covers */
+    transition: box-shadow var(--dur-card) var(--ease-out), scale var(--dur-release) var(--ease-out);
   }
   .art { flex: 1; min-height: 0; padding: 28px 28px 8px; }
   .text { display: grid; gap: 6px; padding: 0 24px 24px; }
@@ -157,7 +158,7 @@
     :global(.dark) .card:hover { box-shadow: var(--shadow-hover-card), 0 24px 48px -16px rgb(0 0 0 / 0.6); }
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .card { transition: translate 200ms var(--ease-out), scale 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+    .card { transition: translate var(--dur-card) var(--ease-out), scale var(--dur-card) var(--ease-out), box-shadow var(--dur-card) var(--ease-out); }
     .card:hover { translate: 0 -6px; scale: 1.02; }
   }
   .card:has(a):active { scale: 0.99; transition-duration: var(--dur-press); }

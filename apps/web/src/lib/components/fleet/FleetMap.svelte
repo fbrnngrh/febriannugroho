@@ -2,7 +2,7 @@
   import { tick } from "svelte";
   import { page } from "$app/state";
   import { AGENTS, type AgentId } from "#lib/content/site.ts";
-  import { prefersReducedMotion } from "#lib/motion.ts";
+  import { bezier, EASE_STAGE, prefersReducedMotion } from "#lib/motion.ts";
   import { isBackdropClick, openOverlay } from "#lib/overlay.ts";
   import { sheetDrag } from "#lib/sheet.ts";
   import AgentAvatar from "../AgentAvatar.svelte";
@@ -202,7 +202,7 @@
             { opacity: 1, offset: 0.88 },
             { offsetDistance: "100%", opacity: 0 },
           ],
-          { duration: dur, delay: at, easing: "cubic-bezier(0.645, 0.045, 0.355, 1)", fill: "backwards" },
+          { duration: dur, delay: at, easing: bezier(EASE_STAGE), fill: "backwards" },
         ),
       ];
     });
@@ -704,6 +704,8 @@
       transform-origin: left top;
     }
     .agent-card[data-side="left"] { transform-origin: right top; }
+    /* a popover pinned to its node, not a modal: 200 ms, not the dialog's 350 */
+    .agent-card[open] { transition-duration: var(--dur-card); }
   }
   @media (max-width: 767.98px) {
     .agent-card {
