@@ -355,7 +355,7 @@
 
   <div class="v-link" data-label="run"></div>
 
-  <button type="button" class="node agent lead" data-node="jarvis" aria-label="Open JARVIS card" onclick={(e) => show("JARVIS", e)}>
+  <button type="button" class="node agent lead" data-node="jarvis" aria-haspopup="dialog" onclick={(e) => show("JARVIS", e)}>
     <span class="n-title"><AgentAvatar id="JARVIS" size={24} active={step === 3} />JARVIS<Icon name="arrow-up-right" size={12} class="open-ic" /></span>
     <span class="n-sub accent">lead · orchestrator</span>
     <span class="n-sub chips"><Logo name="claude" size={12} /><span>Opus</span><span>Matt Pocock skills</span></span>
@@ -367,7 +367,7 @@
 
   <div class="row agents">
     {#each WORKERS as w (w)}
-      <button type="button" class="node agent" data-node={w} aria-label="Open {w} card" onclick={(e) => show(w, e)}>
+      <button type="button" class="node agent" data-node={w} aria-haspopup="dialog" onclick={(e) => show(w, e)}>
         <span class="n-title"><AgentAvatar id={w} size={24} active={step === 4} />{w}<Icon name="arrow-up-right" size={12} class="open-ic" /></span>
         <span class="n-sub">{AGENTS[w].role}</span>
         <span class="logos">{#each AGENTS[w].logos as l (l)}<Logo name={l} size={12} />{/each}</span>
