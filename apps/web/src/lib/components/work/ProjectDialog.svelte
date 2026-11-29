@@ -91,31 +91,37 @@
   {#if shown?.detail}
     {@const d = shown.detail}
     <div class="grab" aria-hidden="true"></div>
-    <div class="cover"><WorkCover project={shown} variant="detail" /></div>
     <button type="button" class="close icon-button" aria-label="Close" onclick={close}>
       <Icon name="close" size={14} />
     </button>
+    <!-- one narrow reading column, the cover wide underneath -->
     <div class="content" data-sheet-scroll>
-      <p class="kicker">
-        <span class="tag accent" style:--a="var(--{shown.accent}-text)"><span aria-hidden="true">●</span> {d.tag}</span>
-        <span class="label-mono">{d.meta}</span>
-        {#if d.draft}<span class="label-mono">· draft</span>{/if}
-      </p>
-      <h2 id="project-title" tabindex="-1" bind:this={heading}>{d.title}</h2>
-      <p class="summary">{d.summary}</p>
-      <dl class="facts">
-        <div><dt class="label-mono">Problem</dt><dd>{d.problem}</dd></div>
-        <div><dt class="label-mono">What I built</dt><dd>{d.built}</dd></div>
-        <div><dt class="label-mono">Result</dt><dd>{d.result}</dd></div>
-      </dl>
-      <ul class="tech" aria-label="Technologies">
-        {#each d.tech as t (t)}
-          <li class="tag">{#if TECH_LOGO[t]}<Logo name={TECH_LOGO[t]} size={12} />{/if}{t}</li>
+      <header class="col">
+        <h2 id="project-title" tabindex="-1" bind:this={heading}>{d.title}</h2>
+        <p class="summary">{d.summary}</p>
+        <p class="meta">{d.tag} · {d.meta}{#if d.draft} · Draft{/if}</p>
+      </header>
+      <hr class="col" />
+      <div class="col prose">
+        {#each d.intro as p (p)}<p>{p}</p>{/each}
+      </div>
+      <div class="cover"><WorkCover project={shown} variant="detail" /></div>
+      <div class="col sections">
+        {#each d.sections as s (s.title)}
+          <section class="prose">
+            <h3>{s.title}</h3>
+            {#each s.body as p (p)}<p>{p}</p>{/each}
+          </section>
         {/each}
-      </ul>
-      {#if d.writeUp}
-        <div><ArrowLink href={d.writeUp} label="Read the full write-up" /></div>
-      {/if}
+      </div>
+      <div class="col foot">
+        <ul class="tech" aria-label="Technologies">
+          {#each d.tech as t (t)}
+            <li class="tag">{#if TECH_LOGO[t]}<Logo name={TECH_LOGO[t]} size={12} />{/if}{t}</li>
+          {/each}
+        </ul>
+        {#if d.writeUp}<ArrowLink href={d.writeUp} label="Read the full write-up" />{/if}
+      </div>
     </div>
   {/if}
 </dialog>
@@ -131,54 +137,68 @@
     border-radius: 2px;
     background: var(--line-soft);
   }
-  .cover {
-    flex: none;
-    margin: 8px 8px 0;
-    border-radius: 16px;
-    overflow: hidden;
-    touch-action: none;
+  @media (min-width: 768px) {
+    /* rises from the bottom edge like a page sheet: open at the bottom, rounded only on top */
+    .project {
+      width: min(1140px, 100% - 48px);
+      height: calc(100dvh - 16px);
+      max-height: none;
+      margin: auto auto 0;
+      border-radius: var(--radius-stage) var(--radius-stage) 0 0;
+    }
   }
   .close {
     position: absolute;
-    top: 20px;
-    right: 20px;
+    top: 24px;
+    right: 24px;
     z-index: 2;
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
   }
-  .close::after { content: ""; position: absolute; inset: -6px; }
+  .close::after { content: ""; position: absolute; inset: -4px; }
   .content {
     display: grid;
-    gap: 16px;
-    padding: 24px 32px 32px;
+    /* max-content: a fixed-height scroller otherwise shrinks the overflow-hidden cover to 0 */
+    grid-auto-rows: max-content;
+    padding: 96px 48px 48px;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-  .kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
-  .accent { color: var(--a); background: color-mix(in srgb, var(--a) 12%, transparent); }
+  .col { width: 100%; max-width: 460px; justify-self: center; }
+  header { display: grid; gap: 12px; }
   h2 {
     margin: 0;
     font-size: 24px;
     font-weight: 600;
     line-height: 1.25;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
   }
   h2:focus { outline: none; }
-  .summary { margin: 0; font-size: 17px; line-height: 1.5; color: var(--fg-muted); }
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    margin: 8px 0 0;
-  }
-  .facts div { display: grid; gap: 6px; align-content: start; }
-  dd { margin: 0; font-size: 15px; line-height: 1.5; }
+  .summary { margin: 0; font-size: 18px; line-height: 1.5; color: var(--fg-secondary); }
+  .meta { margin: 8px 0 0; font-size: 14px; color: var(--fg-muted); }
+  hr { margin: 48px 0; border: 0; border-top: 1px solid var(--line-soft); }
+  .prose { display: grid; gap: 10px; }
+  .prose p { margin: 0; font-size: 18px; line-height: 1.5; color: var(--fg-secondary); text-wrap: pretty; }
+  .sections { display: grid; gap: 64px; }
+  h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--fg-default); text-wrap: balance; }
+  .foot { display: grid; gap: 20px; justify-items: start; margin-top: 64px; }
   .tech { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .cover {
+    width: 100%;
+    max-width: 912px;
+    justify-self: center;
+    margin: 72px 0;
+    border-radius: 24px;
+    overflow: hidden;
+  }
   @media (max-width: 767.98px) {
     .grab { display: block; touch-action: none; }
-    .cover { margin-top: 12px; }
-    .close { top: 28px; right: 16px; width: 44px; height: 44px; border-radius: 22px; }
-    .content { padding: 20px 24px 32px; touch-action: pan-y; }
-    .facts { grid-template-columns: 1fr; gap: 16px; }
+    .close { top: 20px; right: 16px; width: 44px; height: 44px; border-radius: 22px; }
+    .content { padding: 48px 24px 32px; touch-action: pan-y; }
+    hr { margin: 32px 0; }
+    .sections { gap: 40px; }
+    .summary, .prose p { font-size: 17px; }
+    .cover { margin: 40px 0; border-radius: 16px; }
   }
 </style>

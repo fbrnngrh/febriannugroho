@@ -49,16 +49,15 @@ export type Project = {
   description: string;
   glow: string;
   accent: Accent;
-  /** label shown on the cover (public-content rule: fake data only) */
-  coverLabel?: string;
   detail?: {
     tag: string;
     meta: string;
     title: string;
     summary: string;
-    problem: string;
-    built: string;
-    result: string;
+    /** paragraphs above the cover */
+    intro: string[];
+    /** short titled sections below the cover */
+    sections: { title: string; body: string[] }[];
     tech: string[];
     writeUp?: string;
     draft?: boolean;
@@ -74,16 +73,32 @@ export const PROJECTS: Project[] = [
     description: "Sales, after-sales and lead follow-up for a dealer network.",
     glow: "var(--glow-dealer)",
     accent: "blue",
-    coverLabel: "mockup · fake data",
     detail: {
       tag: "Dealer",
       meta: "2024 – now · Web app",
       title: "Dealer management system",
       summary: "Sales, after-sales and lead follow-up for a dealer network, in one web app.",
-      problem: "Leads are shared out to many dealers, and every follow-up has a deadline to keep.",
-      built:
-        "I designed how it deploys to staging and production, took over one module, and built a sales feature end to end on my own.",
-      result: "Every staging and production release goes through the deploy plan I designed.",
+      intro: [
+        "A motorcycle dealer network runs its sales, after-sales and lead follow-up from one web app.",
+        "Leads are shared out to many dealers, and every follow-up has a deadline to keep. When the app changes, every dealer gets the change.",
+      ],
+      sections: [
+        {
+          title: "Shipping it safely.",
+          body: [
+            "I designed how the app deploys to staging and production.",
+            "Every staging and production release now goes through that plan.",
+          ],
+        },
+        {
+          title: "Taking over a module.",
+          body: ["I took over one module of the system and carry its changes from there."],
+        },
+        {
+          title: "One feature, start to finish.",
+          body: ["I built a sales feature end to end on my own, from the first version to the release."],
+        },
+      ],
       tech: ["PHP", "EasyPanel"],
       draft: true,
     },
@@ -94,15 +109,31 @@ export const PROJECTS: Project[] = [
     description: "More than eight APIs moved to automated pipelines.",
     glow: "var(--glow-ci)",
     accent: "ci",
-    coverLabel: "mockup · fake data",
     detail: {
       tag: "CI/CD",
       meta: "2025 · Pipelines",
       title: "Deploy pipeline for 8+ APIs",
       summary: "From manual pulls on the server to pipelines that test, build and ship on every push.",
-      problem: "Releases depended on pulling code by hand and a checklist nobody had written down.",
-      built: "GitHub Actions workflows with Docker and EasyPanel: test, build, deploy to staging, then promote.",
-      result: "Every push ships the same way, and rolling back is one click.",
+      intro: [
+        "Shipping used to mean opening a terminal on the server, pulling the latest code and hoping nothing broke.",
+        "That worked while there were only a few services. Past eight APIs, every release hung on a checklist nobody had written down, and one missed step meant a broken build in front of users.",
+      ],
+      sections: [
+        {
+          title: "The same path for every push.",
+          body: [
+            "GitHub Actions workflows run the tests, build a Docker image and deploy it to staging on EasyPanel.",
+            "A release that holds up on staging is then promoted to production.",
+          ],
+        },
+        {
+          title: "Releases got boring.",
+          body: [
+            "Every push ships the same way, so nobody has to remember the steps any more.",
+            "Rolling back is one click instead of a late night.",
+          ],
+        },
+      ],
       tech: ["GitHub Actions", "Docker", "EasyPanel", "Bun"],
       writeUp: `${DECISIONS.writingPath}/from-manual-pulls-to-ci-cd`,
     },
@@ -121,16 +152,28 @@ export const PROJECTS: Project[] = [
     description: "The mobile app sales staff use in the field.",
     glow: "var(--glow-sales)",
     accent: "orange",
-    coverLabel: "screenshot · demo data",
     detail: {
       tag: "Mobile app",
       meta: "Mobile app · Backend",
       title: "Sales Tool",
       summary: "The app sales staff use in the field for prospects, follow-ups and monthly targets.",
-      problem:
-        "Sales staff needed one place on their phone for today's follow-ups and how far they are from target.",
-      built: "Built with one colleague. I wrote most of the backend, and I now own its ongoing development.",
-      result: "Each salesperson opens a wallboard with today's tasks, activity and progress against target.",
+      intro: [
+        "Sales staff spend their day in the field, away from a desk.",
+        "They needed one place on their phone for today's follow-ups, their prospects and how far they are from this month's target.",
+      ],
+      sections: [
+        {
+          title: "Two people, one app.",
+          body: [
+            "I built it with one colleague and wrote most of the backend.",
+            "I now own its ongoing development.",
+          ],
+        },
+        {
+          title: "One screen to start the day.",
+          body: ["Each salesperson opens a wallboard with today's tasks, their activity and their progress against target."],
+        },
+      ],
       tech: ["PHP", "Mobile app"],
       draft: true,
     },
