@@ -16,11 +16,6 @@
       "source": "sveltejs/svelte",
       "sourceType": "plugin",
       "skillPath": ".agents/skills/svelte-code-writer/SKILL.md"
-    },
-    "agent-harness-construction": {
-      "source": "everything-claude-code",
-      "sourceType": "plugin",
-      "skillPath": ".agents/skills/agent-harness-construction/SKILL.md"
     }
   }
 }
