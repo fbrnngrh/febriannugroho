@@ -12,6 +12,7 @@
     imageAlt = "",
     external = false,
     class: linkClass = "text-link",
+    placement = "auto",
     children,
   }: {
     href: string;
@@ -23,6 +24,8 @@
     /** opens in a new tab; the card shows an external icon and screen readers hear it */
     external?: boolean;
     class?: string;
+    /** "bottom" keeps the card off content above the link; "auto" opens above unless near the top edge */
+    placement?: "auto" | "bottom";
     /** custom trigger content (logos, icons); defaults to the label */
     children?: Snippet;
   } = $props();
@@ -56,7 +59,7 @@
     const x = Math.min(Math.max(centre - w / 2, EDGE), vw - EDGE - w);
     left = x - box.left;
     originX = centre - x;
-    side = t.top < (showImage ? 270 : 140) ? "bottom" : "top";
+    side = placement === "bottom" || t.top < (showImage ? 270 : 140) ? "bottom" : "top";
   }
 
   function show(via: "hover" | "focus") {

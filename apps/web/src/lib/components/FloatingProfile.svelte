@@ -1,17 +1,13 @@
 <script lang="ts">
   import { tick } from "svelte";
+  import { page } from "$app/state";
   import { PERSON, SOCIALS } from "#lib/content/site.ts";
+  import { profileDock } from "#lib/profile-dock.svelte.ts";
   import CopyButton from "./CopyButton.svelte";
   import EmailMeButton from "./EmailMeButton.svelte";
-  import Icon, { type IconName } from "./Icon.svelte";
+  import Icon from "./Icon.svelte";
   import StatusDot from "./StatusDot.svelte";
 
-  const GLYPH: Record<(typeof SOCIALS)[number]["label"], IconName> = {
-    GitHub: "github",
-    LinkedIn: "linkedin",
-    Threads: "threads",
-    Instagram: "instagram",
-  };
   // pill items: mail, 4 socials, open arrow. Shrinking gaps read as a wave; the arrow lands with the last icon.
   const STAGGER = ["0ms", "40ms", "75ms", "105ms", "135ms", "135ms"];
 
@@ -24,6 +20,18 @@
   let emailEl = $state<HTMLElement>();
   let leaveTimer: ReturnType<typeof setTimeout> | undefined;
   $effect(() => () => clearTimeout(leaveTimer));
+
+  // a hero holding the photo parks this corner; an open card goes with it
+  $effect(() => {
+    if (!profileDock.floating && open) close(false);
+  });
+  // The home hero only takes the photo once it runs, so the prerendered page parks the corner itself:
+  // otherwise it shows for a moment on load. Server state can't do it, it is shared by every prerendered page.
+  let hydrated = $state(false);
+  $effect(() => {
+    hydrated = true;
+  });
+  const parked = $derived(!profileDock.floating || (!hydrated && page.route.id === "/"));
 
   // the trigger stays visibility:hidden until the DOM drops data-open, so focus after the update
   async function close(returnFocus = true) {
@@ -76,7 +84,17 @@
 <svelte:window {onkeydown} />
 <svelte:document {onpointerdown} />
 
-<div class="floating-profile" bind:this={root} {onpointerenter} {onpointerleave} {onfocusin} {onfocusout} role="presentation">
+<div
+  class="floating-profile"
+  class:parked
+  inert={parked}
+  bind:this={root}
+  {onpointerenter}
+  {onpointerleave}
+  {onfocusin}
+  {onfocusout}
+  role="presentation"
+>
   <div
     class="card"
     id="profile-card"
@@ -104,7 +122,7 @@
         {#each SOCIALS as s (s.label)}
           <li>
             <a href={s.href} target="_blank" rel="noopener noreferrer" class="icon-link" title={s.label}>
-              <Icon name={GLYPH[s.label]} />
+              <Icon name={s.icon} />
               <span class="sr-only">{s.label} (opens in a new tab)</span>
             </a>
           </li>
@@ -139,7 +157,7 @@
     {#each SOCIALS as s, i (s.label)}
       <li style:--delay={STAGGER[i + 1]}>
         <a href={s.href} target="_blank" rel="noopener noreferrer" class="icon-link" title={s.label}>
-          <Icon name={GLYPH[s.label]} />
+          <Icon name={s.icon} />
           <span class="sr-only">{s.label} (opens in a new tab)</span>
         </a>
       </li>
@@ -170,6 +188,8 @@
     height: 48px;
     view-transition-name: floating-profile;
   }
+  /* the hero photo stands in for it; the hero animates the hand-off between the two */
+  .floating-profile.parked { visibility: hidden; }
   @media (min-width: 768px) {
     .floating-profile {
       left: calc(24px + env(safe-area-inset-left));
