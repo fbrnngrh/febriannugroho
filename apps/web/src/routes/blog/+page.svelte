@@ -3,6 +3,7 @@
   import { page } from "$app/state";
   import { inview } from "#lib/actions/inview.ts";
   import BackLink from "#lib/components/BackLink.svelte";
+  import Seo from "#lib/components/Seo.svelte";
   import { allPosts, formatDate, postHref, shortReadingTime } from "#lib/content/posts.ts";
   import { WRITING_FILTERS, WRITING_INTRO, type WritingTag } from "#lib/content/site.ts";
 
@@ -34,10 +35,7 @@
   );
 </script>
 
-<svelte:head>
-  <title>Writing · Febrian Bayu Nugroho</title>
-  <meta name="description" content={WRITING_INTRO} />
-</svelte:head>
+<Seo title="Writing · Febrian Bayu Nugroho" description={WRITING_INTRO} />
 
 <div class="page col-text">
   <header class="head">

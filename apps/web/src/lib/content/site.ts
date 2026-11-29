@@ -3,6 +3,9 @@
  * Open decisions from handoff §4 are switches here so they are easy to flip later.
  */
 
+/** Production origin, for canonical URLs, Open Graph and the sitemap (prerender has no real host). */
+export const SITE_URL = "https://febriannugroho.my.id";
+
 export const DECISIONS = {
   /** §4.2 Writing route. Keep "/blog" until Febrian picks "/writing" (+ redirect). */
   writingPath: "/blog",

@@ -6,6 +6,7 @@
   import HeroProfile from "#lib/components/HeroProfile.svelte";
   import LinkPreview from "#lib/components/LinkPreview.svelte";
   import Logo from "#lib/components/Logo.svelte";
+  import Seo from "#lib/components/Seo.svelte";
   import VideoStage from "#lib/components/stage/VideoStage.svelte";
   import ProjectDialog from "#lib/components/work/ProjectDialog.svelte";
   import WorkCarousel from "#lib/components/work/WorkCarousel.svelte";
@@ -23,13 +24,10 @@
   const ciPost = getPost("from-manual-pulls-to-ci-cd")?.metadata;
 </script>
 
-<svelte:head>
-  <title>Febrian Bayu Nugroho · Software engineer</title>
-  <meta
-    name="description"
-    content="Febrian Bayu Nugroho, software engineer in Banjarmasin. I build the business systems behind a motorcycle dealer network, with help from a small fleet of coding agents I run myself."
-  />
-</svelte:head>
+<Seo
+  title="Febrian Bayu Nugroho · Software engineer"
+  description="Febrian Bayu Nugroho, software engineer in Banjarmasin. I build the business systems behind a motorcycle dealer network, with help from a small fleet of coding agents I run myself."
+/>
 
 <HeroProfile />
 
