@@ -6,7 +6,7 @@ readingTime: "5 min read"
 slug: "mastering-tailwind-css-v4-with-oklch"
 tags: ["TailwindCSS", "CSS", "Design"]
 legacy: true
-coverImage: "/images/blog/tailwind-oklch-hero.png"
+coverImage: "/images/blog/tailwind-oklch-hero.webp"
 ---
 
 Styling web interfaces has always involved compromises when managing color palettes. Tailwind CSS v4 native support for the OKLCH color space changes this dynamic, allowing developers to design mathematically consistent, perceptually uniform color palettes.

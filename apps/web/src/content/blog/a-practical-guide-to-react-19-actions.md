@@ -6,7 +6,7 @@ readingTime: "6 min read"
 slug: "a-practical-guide-to-react-19-actions"
 tags: ["React", "JavaScript", "Frontend"]
 legacy: true
-coverImage: "/images/blog/react-actions-hero.png"
+coverImage: "/images/blog/react-actions-hero.webp"
 ---
 
 How many times have you written manual `isLoading` or `isPending` state checks just to show a spinner during a form submission? React 19 completely changes this experience by introducing native **Actions**, turning asynchronous operations into first-class citizens.
