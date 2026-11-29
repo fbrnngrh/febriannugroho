@@ -189,11 +189,11 @@
   }
   /* review §3: the card itself may lift 4 px; its text and buttons never move */
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .cover-wrap { transition: translate 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+    .cover-wrap { transition: translate var(--dur-card) var(--ease-out), box-shadow var(--dur-card) var(--ease-out); }
     .work-card:hover .cover-wrap { translate: 0 -4px; }
-    .cover-wrap > :global(*) { transition: scale 300ms var(--ease-out); }
+    .cover-wrap > :global(*) { transition: scale var(--dur-reveal) var(--ease-out); }
     .work-card:hover .cover-wrap > :global(*) { scale: 1.03; }
-    .title :global(.expand) { transition: translate 200ms var(--ease-out); }
+    .title :global(.expand) { transition: translate var(--dur-card) var(--ease-out); }
     .work-card:hover .title :global(.expand) { translate: 2px -2px; }
   }
   .work-card:active .cover-wrap::before { opacity: 0.08; transition-duration: var(--dur-press); }
