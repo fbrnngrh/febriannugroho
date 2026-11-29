@@ -3,16 +3,14 @@
   import BackLink from "#lib/components/BackLink.svelte";
   import FleetMap from "#lib/components/fleet/FleetMap.svelte";
   import Logo from "#lib/components/Logo.svelte";
+  import Seo from "#lib/components/Seo.svelte";
   import { KIT } from "#lib/content/site.ts";
 </script>
 
-<svelte:head>
-  <title>Stack · Febrian Bayu Nugroho</title>
-  <meta
-    name="description"
-    content="My home software factory: agents in T3 Code build, review and ship. I approve the spec and the release."
-  />
-</svelte:head>
+<Seo
+  title="Stack · Febrian Bayu Nugroho"
+  description="My home software factory: agents in T3 Code build, review and ship. I approve the spec and the release."
+/>
 
 <div class="page">
   <header class="col-text head">

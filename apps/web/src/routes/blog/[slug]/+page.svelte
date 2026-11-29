@@ -6,6 +6,7 @@
   import BackLink from "#lib/components/BackLink.svelte";
   import CopyButton from "#lib/components/CopyButton.svelte";
   import Icon from "#lib/components/Icon.svelte";
+  import Seo from "#lib/components/Seo.svelte";
   import WorkCover from "#lib/components/work/WorkCover.svelte";
   import CoverArt from "#lib/components/writing/CoverArt.svelte";
   import { coverOf } from "#lib/components/writing/WritingRow.svelte";
@@ -106,10 +107,13 @@
   });
 </script>
 
-<svelte:head>
-  <title>{post.title} · Febrian Bayu Nugroho</title>
-  <meta name="description" content={post.description} />
-</svelte:head>
+<Seo
+  title="{post.title} · Febrian Bayu Nugroho"
+  description={post.description}
+  image={post.coverImage}
+  type="article"
+  published={post.date}
+/>
 
 <article class="article">
   <header class="col-text head">

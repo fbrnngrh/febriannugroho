@@ -1,6 +1,7 @@
 <script lang="ts">
   import BackLink from "#lib/components/BackLink.svelte";
   import ContactBlock from "#lib/components/ContactBlock.svelte";
+  import Seo from "#lib/components/Seo.svelte";
   import { PERSON } from "#lib/content/site.ts";
 
   // Kept until Febrian decides (handoff §4.3): delete this route or redirect to /#contact.
@@ -19,10 +20,7 @@
   }
 </script>
 
-<svelte:head>
-  <title>Contact · Febrian Bayu Nugroho</title>
-  <meta name="description" content="The fastest way to reach Febrian Bayu Nugroho is email." />
-</svelte:head>
+<Seo title="Contact · Febrian Bayu Nugroho" description="The fastest way to reach Febrian Bayu Nugroho is email." />
 
 <div class="page col-text">
   <BackLink href="/" label="Home" />
