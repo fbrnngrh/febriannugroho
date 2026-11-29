@@ -3,6 +3,9 @@
  * Open decisions from handoff §4 are switches here so they are easy to flip later.
  */
 
+/** Production origin, for canonical URLs, Open Graph and the sitemap (prerender has no real host). */
+export const SITE_URL = "https://febriannugroho.my.id";
+
 export const DECISIONS = {
   /** §4.2 Writing route. Keep "/blog" until Febrian picks "/writing" (+ redirect). */
   writingPath: "/blog",
@@ -193,7 +196,7 @@ export const STAGE_CHAPTERS = [
     id: "site",
     title: "How this site was built",
     caption: "Designed in Figma, built with SvelteKit, shipped in PR #1 and deployed to Cloudflare in PR #2.",
-    // link to the Redesigning post: proposed only, waiting for Febrian (07 §10)
+    link: { label: "How it was made", href: "/blog/redesigning-this-site-with-claude" },
   },
 ] as const satisfies readonly { id: string; title: string; caption: string; link?: { label: string; href: string } }[];
 

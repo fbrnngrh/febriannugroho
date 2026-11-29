@@ -2,7 +2,7 @@
   import { tick } from "svelte";
   import { page } from "$app/state";
   import { AGENTS, type AgentId } from "#lib/content/site.ts";
-  import { prefersReducedMotion } from "#lib/motion.ts";
+  import { bezier, EASE_STAGE, prefersReducedMotion } from "#lib/motion.ts";
   import { isBackdropClick, openOverlay } from "#lib/overlay.ts";
   import { sheetDrag } from "#lib/sheet.ts";
   import AgentAvatar from "../AgentAvatar.svelte";
@@ -202,7 +202,7 @@
             { opacity: 1, offset: 0.88 },
             { offsetDistance: "100%", opacity: 0 },
           ],
-          { duration: dur, delay: at, easing: "cubic-bezier(0.645, 0.045, 0.355, 1)", fill: "backwards" },
+          { duration: dur, delay: at, easing: bezier(EASE_STAGE), fill: "backwards" },
         ),
       ];
     });
@@ -355,7 +355,7 @@
 
   <div class="v-link" data-label="run"></div>
 
-  <button type="button" class="node agent lead" data-node="jarvis" aria-label="Open JARVIS card" onclick={(e) => show("JARVIS", e)}>
+  <button type="button" class="node agent lead" data-node="jarvis" aria-haspopup="dialog" onclick={(e) => show("JARVIS", e)}>
     <span class="n-title"><AgentAvatar id="JARVIS" size={24} active={step === 3} />JARVIS<Icon name="arrow-up-right" size={12} class="open-ic" /></span>
     <span class="n-sub accent">lead · orchestrator</span>
     <span class="n-sub chips"><Logo name="claude" size={12} /><span>Opus</span><span>Matt Pocock skills</span></span>
@@ -367,7 +367,7 @@
 
   <div class="row agents">
     {#each WORKERS as w (w)}
-      <button type="button" class="node agent" data-node={w} aria-label="Open {w} card" onclick={(e) => show(w, e)}>
+      <button type="button" class="node agent" data-node={w} aria-haspopup="dialog" onclick={(e) => show(w, e)}>
         <span class="n-title"><AgentAvatar id={w} size={24} active={step === 4} />{w}<Icon name="arrow-up-right" size={12} class="open-ic" /></span>
         <span class="n-sub">{AGENTS[w].role}</span>
         <span class="logos">{#each AGENTS[w].logos as l (l)}<Logo name={l} size={12} />{/each}</span>
@@ -704,6 +704,8 @@
       transform-origin: left top;
     }
     .agent-card[data-side="left"] { transform-origin: right top; }
+    /* a popover pinned to its node, not a modal: 200 ms, not the dialog's 350 */
+    .agent-card[open] { transition-duration: var(--dur-card); }
   }
   @media (max-width: 767.98px) {
     .agent-card {

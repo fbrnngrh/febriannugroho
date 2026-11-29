@@ -6,7 +6,7 @@ readingTime: "8 min read"
 slug: "building-a-saas-with-nextjs-16"
 tags: ["Next.js", "SaaS", "Fullstack"]
 legacy: true
-coverImage: "/images/blog/nextjs-saas-hero.png"
+coverImage: "/images/blog/nextjs-saas-hero.webp"
 ---
 
 Building a software-as-a-service (SaaS) product requires solving complex problems like multi-tenancy, dynamic subdomains, and ultra-fast page response times. Next.js has emerged as the premier framework for full-stack applications, providing structural tools to tackle these hurdles.
