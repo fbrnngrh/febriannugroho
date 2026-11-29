@@ -244,15 +244,14 @@
     cursor: default;
     transition: translate 200ms var(--ease-out), scale 150ms var(--ease-out);
   }
-  /* dark mode is not designed yet (07 §4): provisional 38% frame */
+  /* dark mode: the chapter colour at 38% over the surface (approved 2026-11-29, #4) */
   :global(.dark) .frame { background: color-mix(in oklab, var(--stage-c) 38%, var(--surface-default)); }
   /* press is quicker than the release (100 / 150 ms) */
   .frame:active { scale: 0.99; transition-duration: 200ms, var(--dur-press); }
 
   /* Scene tokens, resolved twice: on .screen from the transitioning chapter colour (its one background
      layer), and on each .shot from that shot's own chapter (data-tone, app.css). So during a chapter
-     crossfade the old shot leaves in its colours and the new one arrives in its own, never purple on green.
-     The dark values are provisional until Febrian reviews them. */
+     crossfade the old shot leaves in its colours and the new one arrives in its own, never purple on green. */
   .screen, .shot {
     --s-bg: var(--scene-bg);
     --s-soft: var(--scene-soft);
