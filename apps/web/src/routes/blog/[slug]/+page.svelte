@@ -128,12 +128,8 @@
 
   {#if post.cover === "ci-cd"}
     <div class="cover col-wide" data-reveal="fade" use:inview><WorkCover project={ciProject} variant="detail" /></div>
-  {:else if post.coverImage}
-    <div class="cover col-wide" data-reveal="fade" use:inview>
-      <img src={post.coverImage} alt="" width="1200" height="545" />
-    </div>
   {:else}
-    <!-- no mockup or hero image: the post's own illustration, in its card colour, plays once on open -->
+    <!-- the post's own illustration, in its card colour, plays once on open; coverImage stays only as the share image -->
     {@const art = coverOf(post)}
     <div class="cover art-cover col-wide" data-reveal="fade" use:inview style:--cover-bg={art.bg} style:--cover-accent={art.accent} style:--play-delay="300ms">
       <CoverArt kind={post.tags[0] ?? ""} slug={post.slug} play={artPlay} />
@@ -194,8 +190,6 @@
     box-shadow: var(--shadow-ring-1);
   }
   .art-cover :global(.art) { width: auto; height: 100%; max-width: 100%; }
-  .cover img { display: block; width: 100%; height: auto; aspect-ratio: 2.2; object-fit: cover; background: var(--surface-placeholder); outline: 1px solid var(--image-outline); outline-offset: -1px; }
-
   .body { position: relative; display: grid; gap: 32px; justify-items: start; }
   .toc { display: none; }
   @media (min-width: 1100px) {
