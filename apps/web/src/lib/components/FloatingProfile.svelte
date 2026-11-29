@@ -3,8 +3,6 @@
   import { page } from "$app/state";
   import { PERSON, SOCIALS } from "#lib/content/site.ts";
   import { profileDock } from "#lib/profile-dock.svelte.ts";
-  import CopyButton from "./CopyButton.svelte";
-  import EmailMeButton from "./EmailMeButton.svelte";
   import Icon from "./Icon.svelte";
   import StatusDot from "./StatusDot.svelte";
 
@@ -17,7 +15,6 @@
   const peek = $derived((hovered || focused) && !open);
   let trigger = $state<HTMLButtonElement>();
   let root = $state<HTMLDivElement>();
-  let emailEl = $state<HTMLElement>();
   let leaveTimer: ReturnType<typeof setTimeout> | undefined;
   $effect(() => () => clearTimeout(leaveTimer));
 
@@ -44,11 +41,11 @@
     trigger?.focus();
   }
 
-  // the open card covers the trigger, so focus moves into it (Email me) and back on close
+  // the open card covers the trigger, so focus moves into it (its first link) and back on close
   async function show() {
     open = true;
     await tick();
-    root?.querySelector<HTMLElement>(".card button")?.focus();
+    root?.querySelector<HTMLElement>(".card a")?.focus();
   }
 
   function onkeydown(e: KeyboardEvent) {
@@ -112,11 +109,6 @@
       </div>
     </div>
     <StatusDot />
-    <EmailMeButton />
-    <div class="email-row">
-      <span class="email" bind:this={emailEl}>{PERSON.email}</span>
-      <CopyButton value={PERSON.email} selectOnFail={() => emailEl} />
-    </div>
     <div class="foot">
       <ul class="socials">
         {#each SOCIALS as s (s.label)}
@@ -332,22 +324,6 @@
   }
   .name { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.4; }
   .role { margin: 0; font-size: 12px; line-height: 1.4; color: var(--fg-muted); }
-  .email-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--border-default);
-  }
-  .email {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--fg-secondary);
-    user-select: all;
-    overflow-wrap: anywhere;
-  }
   .foot { display: flex; align-items: center; justify-content: space-between; }
   .socials { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
   /* Dock morph: while the pill shows, the closed card's icon row waits exactly over the pill's
