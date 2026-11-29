@@ -23,10 +23,10 @@ export const PERSON = {
 
 export const SOCIALS = [
   // preview: screenshot name in /images/previews/<preview>.webp, shown on hover/focus
-  { label: "GitHub", short: "GH", href: "https://github.com/fbrnngrh", preview: "github" },
-  { label: "LinkedIn", short: "in", href: "https://www.linkedin.com/in/febrian-bayu-nugroho-ba044a1a0/", preview: "linkedin" },
-  { label: "Threads", short: "Th", href: "https://www.threads.net/@febriannugroho.dev", preview: "threads" },
-  { label: "Instagram", short: "IG", href: "https://www.instagram.com/febriannugroho.dev" },
+  { label: "GitHub", short: "GH", icon: "github", href: "https://github.com/fbrnngrh", preview: "github" },
+  { label: "LinkedIn", short: "in", icon: "linkedin", href: "https://www.linkedin.com/in/febrian-bayu-nugroho-ba044a1a0/", preview: "linkedin" },
+  { label: "Threads", short: "Th", icon: "threads", href: "https://www.threads.net/@febriannugroho.dev", preview: "threads" },
+  { label: "Instagram", short: "IG", icon: "instagram", href: "https://www.instagram.com/febriannugroho.dev" },
 ] as const;
 
 export const NAV = [

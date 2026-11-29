@@ -1,81 +1,37 @@
-<script lang="ts" module>
-  // Hero entrance plays on the first load only, not when coming back through client navigation.
-  let heroPlayed = false;
-</script>
-
 <script lang="ts">
-  import { onMount } from "svelte";
   import { inview } from "#lib/actions/inview.ts";
   import ArrowLink from "#lib/components/ArrowLink.svelte";
   import ContactBlock from "#lib/components/ContactBlock.svelte";
   import GitHubContributionCalendar from "#lib/components/GitHubContributionCalendar.svelte";
+  import HeroProfile from "#lib/components/HeroProfile.svelte";
   import LinkPreview from "#lib/components/LinkPreview.svelte";
   import Logo from "#lib/components/Logo.svelte";
-  import SiteNav from "#lib/components/SiteNav.svelte";
-  import StatusDot from "#lib/components/StatusDot.svelte";
   import VideoStage from "#lib/components/stage/VideoStage.svelte";
   import ProjectDialog from "#lib/components/work/ProjectDialog.svelte";
   import WorkCarousel from "#lib/components/work/WorkCarousel.svelte";
   import WritingFan from "#lib/components/writing/WritingFan.svelte";
   import WritingRow from "#lib/components/writing/WritingRow.svelte";
   import { allPosts, getPost, postHref, shortReadingTime } from "#lib/content/posts.ts";
-  import { ABOUT, DECISIONS, PERSON, TOOLS, WRITING_INTRO } from "#lib/content/site.ts";
+  import { ABOUT, DECISIONS, TOOLS, WRITING_INTRO } from "#lib/content/site.ts";
 
   let { data } = $props();
-
-  const enter = !heroPlayed;
-  onMount(() => {
-    heroPlayed = true;
-  });
 
   let dialog = $state<ProjectDialog>();
 
   const posts = allPosts();
 
   const ciPost = getPost("from-manual-pulls-to-ci-cd")?.metadata;
-
-  function openDealer(e: MouseEvent) {
-    e.preventDefault();
-    dialog?.open("dealer", e.currentTarget as HTMLElement);
-  }
 </script>
 
 <svelte:head>
   <title>Febrian Bayu Nugroho · Software engineer</title>
   <meta
     name="description"
-    content="Febrian Bayu Nugroho, software engineer in Banjarmasin. By day I ship business systems for a motorcycle dealer network; by night I run a small fleet of coding agents."
+    content="Febrian Bayu Nugroho, software engineer in Banjarmasin. I build the business systems behind a motorcycle dealer network, with help from a small fleet of coding agents I run myself."
   />
 </svelte:head>
 
-<section class="hero" class:enter aria-labelledby="hero-name">
-  <div class="hero-nav"><SiteNav /></div>
-
-  <div class="intro col-hero">
-    <div class="identity step s0">
-      <img src={PERSON.photo} alt={PERSON.name} width="40" height="40" class="avatar" />
-      <!-- the "Now" status is the third line of the same block, on the name's left edge -->
-      <div class="who">
-        <h1 id="hero-name" class="name">{PERSON.name}</h1>
-        <p class="role">{PERSON.role} · {PERSON.location}</p>
-        <StatusDot />
-      </div>
-    </div>
-    <p class="hero-line step s1">
-      <!-- phones drop the identity block, so the full name moves into the greeting -->
-      <span class="strong">Hi, I'm Febrian<span class="phone-name">{" Bayu Nugroho"}</span>.</span> By day I
-      <a class="text-link" href="/#work/dealer" onclick={openDealer}>ship business systems</a>
-      for a motorcycle dealer network. By night I run
-      <a class="text-link" href="/stack">a small fleet of coding agents</a>
-      that build software with me.
-    </p>
-  </div>
-
-  <div class="scroll-hint step s3" aria-hidden="true">
-    <span class="label-mono-sm">Scroll</span>
-    <span class="scroll-line"></span>
-  </div>
-</section>
+<HeroProfile />
 
 <div class="sections">
   <VideoStage />
@@ -167,91 +123,6 @@
 <ProjectDialog bind:this={dialog} />
 
 <style>
-  .hero {
-    position: relative;
-    display: grid;
-    /* full screen, as on Molly: the stage stays below the fold and only its glow tints the bottom of the first view */
-    min-height: 100dvh;
-    padding: 0 0 120px;
-    isolation: isolate;
-    overflow: clip;
-    /* the stage glow climbs up behind the hero; this keeps the hero text above it */
-    z-index: 1;
-  }
-  .hero-nav { position: absolute; top: 32px; right: 40px; z-index: 2; }
-  .intro {
-    align-self: center;
-    display: grid;
-    justify-items: center;
-    gap: 28px;
-    padding-top: 96px;
-    text-align: center;
-  }
-  /* avatar sits beside the name and role; the status line runs under them */
-  .identity { display: flex; align-items: flex-start; gap: 12px; text-align: left; }
-  .who { display: grid; justify-items: start; }
-  .who :global(.status) { margin-top: 6px; }
-  .avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    object-fit: cover;
-    outline: 1px solid var(--image-outline);
-    outline-offset: -1px;
-  }
-  .name { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.4; letter-spacing: 0; }
-  .role { margin: 0; font-size: 15px; line-height: 1.4; color: var(--fg-muted); }
-  .hero-line {
-    margin: 0;
-    /* ~26px on a 390px phone, ~36px at 768px, 40px from ~920px */
-    font-size: clamp(1.625rem, 1rem + 2.6vw, 2.5rem);
-    font-weight: 500;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    color: var(--fg-muted);
-    /* balance: even lines, no lone "with me." at the end or stray "a" at a line end */
-    text-wrap: balance;
-  }
-  .strong { color: var(--fg-default); }
-  @media (min-width: 1100px) {
-    .hero-line { line-height: 1.2; letter-spacing: -0.02em; }
-  }
-  .scroll-hint {
-    position: absolute;
-    left: 50%;
-    bottom: 32px;
-    display: grid;
-    justify-items: center;
-    gap: 8px;
-    translate: -50% 0;
-  }
-  /* the stage glow reaches up behind it: --fg-muted drops to ~3:1 there */
-  .scroll-hint .label-mono-sm { color: var(--fg-default); }
-  .scroll-line {
-    width: 1px;
-    height: 28px;
-    background: var(--line-strong);
-    transform-origin: top;
-    animation: scroll-line 2.4s var(--ease-in-out) 3; /* stops after 3 runs: WCAG 2.2.2 */
-  }
-  @keyframes scroll-line {
-    0% { scale: 1 0; }
-    45% { scale: 1 1; transform-origin: top; }
-    55% { scale: 1 1; transform-origin: bottom; }
-    100% { scale: 1 0; transform-origin: bottom; }
-  }
-
-  /* first-load entrance (Figma 88:5425): 0 / 100 ms (links sit inside the sentence), "Scroll" at 500 ms */
-  .enter .step { animation: hero-in 300ms var(--ease-out) both; }
-  .enter .s1 { animation-delay: 100ms; }
-  .enter .s3 { animation: hero-fade 300ms var(--ease-out) 500ms both; }
-  @keyframes hero-in {
-    from { opacity: 0; translate: 0 12px; filter: blur(4px); }
-  }
-  @keyframes hero-fade {
-    from { opacity: 0; }
-  }
-
   .sections {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -332,27 +203,8 @@
     .tool-list :global(.tool:active) { scale: 1; }
   }
 
-  .phone-name { display: none; }
   @media (max-width: 767.98px) {
-    .hero-nav { display: none; }
-    .intro { gap: 24px; padding-top: 64px; }
-    /* phones: the greeting carries the full name; photo, role and status step aside. The <h1> stays
-       in the page for screen readers and headings navigation, only hidden from view. */
-    .phone-name { display: inline; }
-    .identity .avatar, .identity .role, .identity :global(.status) { display: none; }
-    .identity {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
     .sections { gap: 80px; }
     .experience div { grid-template-columns: 76px minmax(0, 1fr); column-gap: 12px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .enter .step, .enter .s3 { animation: hero-fade 200ms ease-out both; }
-    .scroll-line { animation: none; }
   }
 </style>

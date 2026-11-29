@@ -1,3 +1,8 @@
+<script lang="ts" module>
+  // The glow wakes late on the first load only, not when coming back through client navigation.
+  let glowWoke = false;
+</script>
+
 <script lang="ts">
   import type { Component } from "svelte";
   import { STAGE_CHAPTERS } from "#lib/content/site.ts";
@@ -16,6 +21,11 @@
   import SiteLive from "./scenes/SiteLive.svelte";
   import SitePr from "./scenes/SitePr.svelte";
   import SiteSvelte from "./scenes/SiteSvelte.svelte";
+
+  const wake = !glowWoke;
+  $effect(() => {
+    glowWoke = true;
+  });
 
   // One media card that plays 12 shots in 3 chapters as a single looping video (07-panggung-v3).
   // No slide UI: the card itself is the pause button; colour changes inside the chapter crossfade.
@@ -138,7 +148,7 @@
 <section class="stage-section" bind:this={section} aria-label="Showcase">
   <!-- One soft radial glow in the chapter colour (--stage-c / --stage-c2), like Molly's section wash:
        it fades to transparent before every edge, so it never reads as a box. -->
-  <div class="glows" aria-hidden="true"></div>
+  <div class="glow-wake" class:wake aria-hidden="true"><div class="glows"></div></div>
 
   <div class="col-stage inner" class:seen>
     <button
@@ -192,6 +202,14 @@
      first screen is already washed in the chapter colour; there is no separate hero aura. The ellipse is
      half the width (transparent at the screen sides) and exactly as tall as the distance to the box top
      (transparent there); the shorter bottom side fades through a mask. Paint-only, no blur layers. */
+  /* First visit: the page opens plain and the colour arrives once the hero has settled (its entrance ends
+     near 800 ms), so the wash lands as its own beat. On a wrapper, because .glows' own opacity belongs to
+     the scroll timeline below. Ambient and seen once, so slower than UI motion; opacity only, so it stays
+     under reduced motion too. */
+  .glow-wake { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .glow-wake.wake { animation: glow-wake 1400ms ease 1200ms both; }
+  @keyframes glow-wake { from { opacity: 0; } }
+
   .glows {
     --reach: 90dvh; /* how far the glow climbs above the stage */
     --cy: calc(var(--reach) + 380px); /* about the card's centre */
