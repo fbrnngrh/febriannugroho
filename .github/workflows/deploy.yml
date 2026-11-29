@@ -34,8 +34,10 @@ jobs:
       - name: Build
         run: bun run build
         env:
-          # Refreshes the contributions graph; the script falls back to the cached JSON on failure
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Refreshes the contributions graph. CONTRIBUTIONS_TOKEN is the owner's PAT (read:user), so private
+          # contributions count too; without it the run token sees public ones only. The script falls back to
+          # the cached JSON on failure.
+          GITHUB_TOKEN: ${{ secrets.CONTRIBUTIONS_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Deploy
         working-directory: apps/web
