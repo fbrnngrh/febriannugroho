@@ -1,6 +1,6 @@
 # 06 · Catatan build
 
-Ikuti juga `AGENTS.md` di repo (skill Svelte, runes mode, `svelte-autofixer`, verifikasi `bun run -F web check`, `docs/feature_list.json`).
+Ikuti juga `AGENTS.md` di repo (skill Svelte, runes mode, `svelte-autofixer`, verifikasi `bun run -F web check`).
 
 ## 1. Yang tidak bisa ditunjukkan Figma
 
