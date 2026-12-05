@@ -4,8 +4,6 @@
   import Seo from "#lib/components/Seo.svelte";
   import { PERSON } from "#lib/content/site.ts";
 
-  // Kept until Febrian decides (handoff §4.3): delete this route or redirect to /#contact.
-  // Same content as the Contact section on Home, plus the existing mailto composer.
   let name = $state("");
   let email = $state("");
   let message = $state("");
@@ -41,7 +39,7 @@
       <textarea bind:value={message} name="message" rows="5" required></textarea>
     </label>
     <button type="submit" class="submit">Open in mail app</button>
-    <p class="status" role="status">{status}</p>
+    <p class="status" role="status">{#if status}<span>{status}</span>{/if}</p>
   </form>
 </div>
 
@@ -57,7 +55,7 @@
     border-radius: var(--radius-button);
     background: var(--surface-default);
     color: var(--fg-default);
-    font: 16px/1.5 var(--font-sans); /* 16px: no iOS zoom on focus */
+    font: 16px/1.5 var(--font-sans);
     transition: border-color var(--dur-hover) var(--ease-out);
   }
   input:focus-visible, textarea:focus-visible { border-color: var(--fg-default); outline-offset: 1px; }
@@ -75,10 +73,14 @@
   }
   .submit:active { scale: 0.96; transition-duration: var(--dur-press); }
   .status { margin: 0; min-height: 1.4em; font-size: 13px; color: var(--fg-muted); }
+  .status span { display: block; transition: opacity var(--dur-card) var(--ease-out), translate var(--dur-card) var(--ease-out); }
+  @starting-style { .status span { opacity: 0; translate: 0 4px; } }
   @media (max-width: 767.98px) {
     .page { padding-top: 64px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .submit:active { scale: 1; }
+    .status span { transition-property: opacity; }
+    @starting-style { .status span { translate: none; } }
   }
 </style>

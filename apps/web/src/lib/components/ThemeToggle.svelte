@@ -1,9 +1,8 @@
 <script lang="ts">
   import Icon from "./Icon.svelte";
 
-  // Kept until Febrian decides (handoff §4.1): the design follows the system theme and has no toggle.
-  // Delete this component and its use in +layout.svelte to follow the system only.
   let isDark = $state(false);
+  let toggled = $state(false);
 
   $effect(() => {
     isDark = document.documentElement.classList.contains("dark");
@@ -11,8 +10,8 @@
 
   function toggle() {
     const root = document.documentElement;
-    // disableTransitionOnChange: no transitions for the frame the theme flips (04-motion.md §11)
     root.classList.add("theme-switching");
+    toggled = true;
     isDark = root.classList.toggle("dark");
     try {
       localStorage.setItem("theme", isDark ? "dark" : "light");
@@ -23,11 +22,14 @@
 
 <button
   type="button"
-  class="theme-toggle icon-button"
+  class={["theme-toggle icon-button", { toggled }]}
   onclick={toggle}
   aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
 >
-  <Icon name={isDark ? "sun" : "moon"} size={16} />
+  <span class="icon" aria-hidden="true">
+    <span class={["swap", { on: !isDark }]}><Icon name="moon" size={16} /></span>
+    <span class={["swap", { on: isDark }]}><Icon name="sun" size={16} /></span>
+  </span>
 </button>
 
 <style>
@@ -46,5 +48,27 @@
       right: calc(24px + env(safe-area-inset-right));
       bottom: calc(24px + env(safe-area-inset-bottom));
     }
+  }
+  .icon {
+    display: grid;
+    width: 16px;
+    height: 16px;
+  }
+  .swap {
+    grid-area: 1 / 1;
+    display: grid;
+    opacity: 0;
+    scale: 0.25;
+    filter: blur(4px);
+  }
+  .swap.on { opacity: 1; scale: 1; filter: none; }
+  .toggled .swap,
+  :global(.theme-switching) .toggled .swap {
+    transition: opacity 300ms var(--ease-flow), scale 300ms var(--ease-flow), filter 300ms var(--ease-flow) !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .swap { scale: 1; filter: none; }
+    .toggled .swap,
+    :global(.theme-switching) .toggled .swap { transition: opacity 150ms ease-out !important; }
   }
 </style>

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { page } from "$app/state";
+  import { inview } from "#lib/actions/inview.ts";
   import BackLink from "#lib/components/BackLink.svelte";
 
   const notFound = $derived(page.status === 404);
@@ -11,9 +12,9 @@
 </svelte:head>
 
 <div class="page col-text">
-  <BackLink href="/" label="Home" />
-  <h1>{notFound ? "Page not found" : "Something went wrong"}</h1>
-  <p class="body-text">
+  <div data-reveal use:inview><BackLink href="/" label="Home" /></div>
+  <h1 data-reveal use:inview style:--reveal-delay="100ms">{notFound ? "Page not found" : "Something went wrong"}</h1>
+  <p class="body-text" data-reveal use:inview style:--reveal-delay="200ms">
     {notFound ? "The page you're looking for isn't here." : "Try again in a moment, or head back home."}
   </p>
 </div>

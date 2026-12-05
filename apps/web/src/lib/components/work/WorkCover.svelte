@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { Project } from "#lib/content/site.ts";
 
-  // Abstract covers: show what each project does, never real names, numbers or tools.
   let { project, variant = "card" }: { project: Project; variant?: "card" | "detail" } = $props();
 
   const dealers = [
@@ -11,7 +10,6 @@
     [350, 180],
     [200, 236],
   ];
-  // Delays line up with the packet passing each stage on the track.
   const stages = [
     { x: 90, d: 0.8 },
     { x: 170, d: 1.75 },
@@ -30,7 +28,6 @@
 <div class="cover {project.accent}" class:detail={variant === "detail"} style:--glow={project.glow} aria-hidden="true">
   <svg viewBox="0 0 400 260" fill="none">
     {#if project.id === "dealer"}
-      <!-- one hub hands leads out to many dealers -->
       <g style:--dur="3s">
         {#each dealers as [x, y], i (i)}
           <line x1="200" y1="125" x2={x} y2={y} class="track" />
@@ -45,7 +42,6 @@
         {/each}
       </g>
     {:else if project.id === "ci-cd"}
-      <!-- a change flows through every stage and lands live -->
       <g style:--dur="4s">
         <line x1="40" y1="130" x2="360" y2="130" class="track wide" />
         <line x1="40" y1="130" x2="360" y2="130" pathLength="100" class="packet wide" style:--d="0s" />
@@ -62,7 +58,6 @@
         <circle cx="342" cy="146" r="5" class="ink on" style:--d="3.3s" />
       </g>
     {:else if project.id === "fleet"}
-      <!-- agents circling one shared core -->
       <circle cx="200" cy="130" r="62" class="orbit" />
       <circle cx="200" cy="130" r="104" class="orbit" />
       {#each [0, 1] as orbit (orbit)}
@@ -77,7 +72,6 @@
       <rect x="176" y="106" width="48" height="48" rx="14" class="ink" />
       <circle cx="200" cy="130" r="8" class="surface" />
     {:else}
-      <!-- a phone in the field: today's tasks ticking off toward a target -->
       <g style:--dur="5s">
         <path d="M300 128 C 300 170, 262 176, 262 204" class="route" />
         <rect x="140" y="28" width="120" height="260" rx="20" class="node" />
@@ -132,14 +126,14 @@
   .spin { transform-origin: 200px 130px; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .packet { animation: travel var(--dur) linear var(--d) infinite both; }
-    .ping { animation: ping var(--dur) ease-out var(--d) infinite both; }
-    .on { animation: on var(--dur) ease-out var(--d) infinite both; }
-    .ring { animation: fill var(--dur) ease-in-out var(--d) infinite both; }
-    .route { animation: march 1.2s linear infinite; }
-    .bob { animation: bob 2.4s ease-in-out infinite alternate; }
-    .spin { animation: spin 28s linear infinite; }
-    .spin.reverse { animation-duration: 44s; animation-direction: reverse; }
+    .detail .packet { animation: travel var(--dur) linear var(--d) infinite both; }
+    .detail .ping { animation: ping var(--dur) ease-out var(--d) infinite both; }
+    .detail .on { animation: on var(--dur) ease-out var(--d) infinite both; }
+    .detail .ring { animation: fill var(--dur) ease-in-out var(--d) infinite both; }
+    .detail .route { animation: march 1.2s linear infinite; }
+    .detail .bob { animation: bob 2.4s ease-in-out infinite alternate; }
+    .detail .spin { animation: spin 28s linear infinite; }
+    .detail .spin.reverse { animation-duration: 44s; animation-direction: reverse; }
   }
   @keyframes travel { 0% { stroke-dashoffset: 6; } 60%, 100% { stroke-dashoffset: -100; } }
   @keyframes ping {

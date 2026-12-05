@@ -1,6 +1,8 @@
+<script lang="ts" module>
+  let entered = false;
+</script>
+
 <script lang="ts">
-  // Home hero: a centered profile. Past a line near the top it hands the photo to FloatingProfile: the
-  // whole block flies into the corner, the text fading out early so only the photo lands.
   import { untrack } from "svelte";
   import { PERSON, SOCIALS } from "#lib/content/site.ts";
   import { profileDock } from "#lib/profile-dock.svelte.ts";
@@ -9,41 +11,33 @@
   import SiteNav from "./SiteNav.svelte";
   import StatusDot from "./StatusDot.svelte";
 
-  // shrinking gaps read as one wave rather than a metronome (4 socials, then email)
   const DELAYS = [260, 300, 335, 365, 390];
-  // the photo hands off when its top reaches this share of the viewport
   const LINE = 0.1;
-  // on-screen travel: --ease-in-out. The trip home is shorter: the system answering the scroll.
   const ease = bezier(0.77, 0, 0.175, 1);
-  const OUT_MS = 900;
-  const BACK_MS = 650;
+  const OUT_MS = 500;
+  const BACK_MS = 400;
   const REDUCED_MS = 150;
-  // the text is gone by this share of the trip, so only the photo lands (and it returns in the last share)
   const TEXT_SPAN = 0.35;
 
   let block = $state<HTMLElement>();
   let avatar = $state<HTMLImageElement>();
   let ghost = $state<HTMLElement>();
-  let docked = $state(false); // the photo belongs to the corner, or is on its way there
+  let docked = $state(false);
   let flying = $state(false);
   const hidden = $derived(docked || flying);
+  const enter = !entered;
+  $effect(() => {
+    entered = true;
+  });
 
-  // Progress of the hand-off: 0 = in the hero, 1 = in the corner. A rAF tween rather than WAAPI because both
-  // ends move: the hero scrolls under the ghost. Every frame re-reads the live photo position, so the ghost
-  // leaves from and lands on where the photo really is (a fixed end measured at the start made the block
-  // land off its spot and snap back), and a reversal mid-way turns around from the current point.
   let q = 0;
   let target = 0;
   let frame = 0;
   let last = 0;
-  // On the way out the photo leaves from where it was at the hand-off; following it live dragged the ghost up
-  // and off screen with the scroll. On the way home it lands on the live position.
   let leftFrom: DOMRect | undefined;
 
-  // the ghost scales around the photo's corner, so a placed (x, y) is where the photo sits
   let ox = 0;
   let oy = 0;
-  // measured when it moves, after web fonts settle, so the copy wraps exactly like the block
   function fitGhost() {
     if (!ghost || !block || !avatar) return;
     const b = block.getBoundingClientRect();
@@ -63,7 +57,6 @@
     const t = corner() ?? a;
     const e = ease(q);
     if (reduced()) {
-      // no travel: the photo fades in where it lands
       ghost.style.transform = `translate(${t.left - ox}px, ${t.top - oy}px) scale(${t.width / a.width})`;
       ghost.style.opacity = String(q);
     } else {
@@ -96,14 +89,11 @@
   }
 
   function go(to: 0 | 1) {
-    // the live spot the trip home was using, so a turnaround mid-way continues without a jump
-    // shortcut: the reverse turn (out, then home mid-way) still shifts by how far the page scrolled meanwhile;
-    // rebase the start if that ever shows
     if (to === 1) leftFrom = avatar?.getBoundingClientRect();
     target = to;
     docked = to === 1;
     if (to === 0) profileDock.floating = false;
-    if (frame) return; // already moving: it just turns around
+    if (frame) return;
     fitGhost();
     flying = true;
     last = performance.now();
@@ -116,7 +106,6 @@
     if (past !== docked) go(past ? 1 : 0);
   }
 
-  // untracked: set up once; update() reads state that must not re-run the setup
   $effect(() =>
     untrack(() => {
       profileDock.floating = false;
@@ -125,7 +114,6 @@
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(update);
       };
-      // a page opened already scrolled past the line starts docked, without a flight
       if (avatar && avatar.getBoundingClientRect().top <= innerHeight * LINE) {
         q = target = 1;
         docked = true;
@@ -143,7 +131,6 @@
     }),
   );
 
-  // CSS cubic-bezier(x1, y1, x2, y2) as a function of progress, so the tween uses the site's curve tokens
   function bezier(x1: number, y1: number, x2: number, y2: number) {
     const at = (a: number, b: number, t: number) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
     return (x: number) => {
@@ -188,11 +175,10 @@
   </div>
 {/snippet}
 
-<section class="hero" aria-labelledby="hero-name">
+<section class="hero" class:enter aria-labelledby="hero-name">
   <div class="hero-nav"><SiteNav /></div>
   <div class="block" bind:this={block}>
     {@render identity(false)}
-    <!-- same hover preview as the Contact socials -->
     <ul class="socials" aria-label="Find me elsewhere" style:visibility={hidden ? "hidden" : null}>
       {#each SOCIALS as s, i (s.label)}
         <li class="in" style:--d="{DELAYS[i]}ms">
@@ -224,7 +210,6 @@
   </div>
 </section>
 
-<!-- the moving copy: fixed to the viewport so it can travel to the fixed corner while the page scrolls -->
 <div class="ghost block" class:show={flying} bind:this={ghost} aria-hidden="true" inert>
   {@render identity(true)}
   <ul class="socials gtext">
@@ -281,20 +266,19 @@
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 41; /* over the parked corner profile (40) */
+    z-index: 41;
     pointer-events: none;
     visibility: hidden;
   }
   .ghost.show { visibility: visible; }
   .ghost .avatar { box-shadow: var(--shadow-profile); }
 
-  /* entrance: photo first, then name, role and status, then the icons as one wave */
-  .in { animation: rise 400ms var(--ease-out) var(--d, 0ms) both; }
+  .enter .in { animation: rise var(--dur-reveal) var(--ease-out) var(--d, 0ms) both; }
   @keyframes rise {
     from { opacity: 0; translate: 0 10px; filter: blur(4px); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .in { animation-name: fade; }
+    .enter .in { animation-name: fade; }
     .socials :global(a.social:active) { scale: 1; }
   }
   @keyframes fade {
