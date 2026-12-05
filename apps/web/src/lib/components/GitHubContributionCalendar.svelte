@@ -2,16 +2,11 @@
   import { PERSON } from "#lib/content/site.ts";
   import Icon from "./Icon.svelte";
 
-  // Shipping in public (Figma 26:1771, Color=Mono). Snapshot counts per day, trimmed in routes/+page.server.ts.
-  /** [count, level, date] per day; level is GitHub's own quartile (0 = none … 4 = fourth quartile) */
   let { weeks }: { weeks: [number, number, string][][] } = $props();
 
   const total = $derived(weeks.flat().reduce((sum, [n]) => sum + n, 0));
-  // no data (fetch failed at build): hide the grid and never show "0" (03-ux-pages §5)
   const hasData = $derived(weeks.length > 0 && total > 0);
 
-  // One tooltip for the whole grid (event delegation): it fades in once, then jumps between cells
-  // without animating again (a tooltip already open answers the next hover instantly).
   let tip = $state<{ text: string; x: number; y: number; w: number } | null>(null);
   let box = $state<HTMLElement>();
   const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -42,7 +37,6 @@
     </a>
   </div>
   {#if hasData}
-    <!-- decorative: the total below is the accessible summary; the per-day tooltip is a pointer extra -->
     <div class="grid" aria-hidden="true" onpointerover={point} onpointerleave={() => (tip = null)}>
       {#each weeks as week, wi (wi)}
         <div class="col">
@@ -65,7 +59,6 @@
 </div>
 
 <style>
-  /* overflow-x: clip keeps the tooltip from ever widening the page (it clamps inside anyway) */
   .shipping { position: relative; display: grid; gap: 16px; overflow-x: clip; }
   .head { display: flex; justify-content: space-between; align-items: baseline; }
   .head p { margin: 0; }
@@ -88,15 +81,10 @@
   .cell[data-level="2"] { background: color-mix(in srgb, var(--fg-default) 40%, var(--surface-muted)); }
   .cell[data-level="3"] { background: color-mix(in srgb, var(--fg-default) 65%, var(--surface-muted)); }
   .cell[data-level="4"] { background: var(--fg-default); }
-  /* hovered day: a small lift and a ring, 150 ms (seen many times in a row, so short and subtle) */
   @media (hover: hover) and (pointer: fine) {
-    .grid .cell { transition: scale 150ms var(--ease-out), box-shadow 150ms var(--ease-out); }
+    .grid .cell { transition: box-shadow 150ms var(--ease-out); }
     .grid .cell:hover { box-shadow: 0 0 0 1.5px var(--fg-default); }
   }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .grid .cell:hover { scale: 1.35; }
-  }
-  /* tooltip above the hovered cell, scaling from its bottom centre (the trigger side) */
   .tip {
     position: absolute;
     left: 0;
@@ -110,7 +98,6 @@
     line-height: 1.2;
     white-space: nowrap;
     pointer-events: none;
-    /* centred on the cell, clamped inside the column so the first and last weeks never overflow */
     translate: clamp(0px, calc(var(--x) - 50%), calc(var(--w) - 100%)) calc(var(--y) - 100% - 8px);
     transform-origin: 50% 100%;
     opacity: 0;
