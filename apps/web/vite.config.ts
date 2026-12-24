@@ -7,7 +7,7 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [
     tailwindcss(),
-    mdsvex({ extensions: [".md"] }),
+    mdsvex({ extensions: [".md"], heading_ids: true }),
     sveltekit({
       adapter: adapter({ fallback: "404.html" }),
       prerender: {
