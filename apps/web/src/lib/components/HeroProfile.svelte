@@ -245,6 +245,8 @@
   .role { margin: 0; font-size: 15px; line-height: 1.4; color: var(--fg-secondary); }
 
   .socials { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  /* Keep each preview wrapper in one box around its grid link. */
+  .socials > li { display: grid; }
   .socials :global(.social) {
     display: grid;
     place-items: center;
