@@ -39,7 +39,8 @@
   });
 
   function back(e: MouseEvent) {
-    if (!previousIsHome || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    // Section jumps add history entries, so Back may only remove the fragment.
+    if (!previousIsHome || location.hash || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     history.back();
   }
