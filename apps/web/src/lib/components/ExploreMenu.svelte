@@ -51,7 +51,13 @@
         }, 160);
       return;
     }
-    // replace the shallow "menu open" entry so back doesn't land on a closed-menu duplicate
+    // Replacing a shallow entry keeps the previous route's navigation index.
+    // Let Back close Explore first, then push a distinct entry for the new route.
+    if (dialog && new URL(href, page.url.href).pathname !== page.url.pathname) {
+      dialog.addEventListener("close", () => goto(href), { once: true });
+      closeOverlay("explore");
+      return;
+    }
     await goto(href, { replace: true });
   }
 </script>
