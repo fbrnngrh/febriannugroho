@@ -48,7 +48,8 @@
   const next = $derived.by(() => {
     const list = allPosts();
     const i = list.findIndex((p) => p.slug === post.slug);
-    return i > 0 ? list[i - 1] : list[i + 1];
+    if (i < 0 || list.length < 2) return;
+    return list[i + 1] ?? list[0];
   });
 
   let prose = $state<HTMLElement>();
