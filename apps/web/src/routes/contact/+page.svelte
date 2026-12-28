@@ -28,11 +28,11 @@
     <h2 id="compose-h" class="label-mono">Or write it here</h2>
     <label>
       <span>Your name</span>
-      <input bind:value={name} name="name" autocomplete="name" required />
+      <input bind:value={name} name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" required />
     </label>
     <label>
       <span>Your email</span>
-      <input bind:value={email} name="email" type="email" autocomplete="email" required />
+      <input bind:value={email} name="email" type="email" autocomplete="email" autocapitalize="none" enterkeyhint="next" required />
     </label>
     <label>
       <span>Message</span>

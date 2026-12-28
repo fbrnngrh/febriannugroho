@@ -18,4 +18,7 @@
     font-size: 13px;
     line-height: 1.4;
   }
+  @media (pointer: coarse) {
+    .back::before { content: ""; position: absolute; inset: -13px -12px; }
+  }
 </style>

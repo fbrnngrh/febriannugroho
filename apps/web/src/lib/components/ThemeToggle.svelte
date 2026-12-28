@@ -13,6 +13,7 @@
     root.classList.add("theme-switching");
     toggled = true;
     isDark = root.classList.toggle("dark");
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = getComputedStyle(root).getPropertyValue("--bg-page").trim();
     try {
       localStorage.setItem("theme", isDark ? "dark" : "light");
     } catch {}

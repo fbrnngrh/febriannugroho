@@ -94,7 +94,7 @@
   --col-wide: 760px;
   --col-stage: 1120px;
   --col-hero: 880px;
-  --gutter: 24px;
+  --gutter: max(24px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
 
   /* Motion: 04-motion.md; frame "Motion mikro 27 Nov" (291:14262) wins on conflicts */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -261,6 +261,7 @@
 /* Base */
 
 html {
+  -webkit-tap-highlight-color: transparent;
   scrollbar-gutter: stable;
   scroll-padding-top: 72px;
   scroll-padding-bottom: 88px;
@@ -291,8 +292,8 @@ code, pre, kbd, .mono { font-family: var(--font-mono); font-variant-ligatures: n
   outline-offset: 2px;
 }
 
-button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
-button { cursor: pointer; }
+button, a, [role="button"] { touch-action: manipulation; }
+button { cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 button:disabled { cursor: not-allowed; }
 
 /* Layout columns */
@@ -453,6 +454,11 @@ button:disabled { cursor: not-allowed; }
   translate: -50% -50%;
 }
 
+@media (pointer: coarse) {
+  .icon-button, .chip-button { position: relative; }
+  .icon-button::after, .chip-button::after { content: ""; position: absolute; inset: -6px -4px; }
+}
+
 .skip-link {
   position: fixed;
   top: 12px;
@@ -581,4 +587,4 @@ dialog.dragging[open]::backdrop { transition: none; }
 }
 
 /* Scroll lock while a full-screen menu or sheet is open */
-html:has(dialog.lock-scroll[open]) { overflow: hidden; }
+html:has(dialog.lock-scroll[open], dialog:modal) { overflow: hidden; overscroll-behavior: none; }

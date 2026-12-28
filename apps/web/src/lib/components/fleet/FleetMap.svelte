@@ -734,7 +734,8 @@
   }
   .grab { display: none; width: 36px; height: 4px; margin: 0 auto; border-radius: 2px; background: var(--line-soft); }
   @media (max-width: 767.98px) {
-    .grab { display: block; }
+    .grab { display: block; position: relative; }
+    .grab::after { content: ""; position: absolute; inset: -16px -40vw -12px; }
   }
   .c-head { display: flex; align-items: center; gap: 12px; }
   .c-head h3 { margin: 0; font-size: 16px; font-weight: 600; }

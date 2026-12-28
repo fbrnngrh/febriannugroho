@@ -131,11 +131,21 @@
   .project[open] { display: flex; flex-direction: column; }
   .grab {
     display: none;
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 44px;
+  }
+  .grab::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
     width: 36px;
     height: 4px;
-    margin: 8px auto 0;
     border-radius: 2px;
     background: var(--line-soft);
+    translate: -50% 0;
   }
   @media (min-width: 768px) {
     /* rises from the bottom edge like a page sheet: open at the bottom, rounded only on top */
@@ -196,7 +206,7 @@
   @media (max-width: 767.98px) {
     .grab { display: block; touch-action: none; }
     .close { top: 20px; right: 16px; width: 44px; height: 44px; border-radius: 22px; }
-    .content { padding: 48px 24px 32px; touch-action: pan-y; }
+    .content { padding: 60px var(--gutter) 32px; touch-action: pan-y; }
     hr { margin: 32px 0; }
     .sections { gap: 40px; }
     .summary, .prose p { font-size: 17px; }
