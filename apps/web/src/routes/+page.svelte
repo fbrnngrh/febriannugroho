@@ -13,7 +13,7 @@
   import WritingFan from "#lib/components/writing/WritingFan.svelte";
   import WritingRow from "#lib/components/writing/WritingRow.svelte";
   import { allPosts, getPost, postHref, shortReadingTime } from "#lib/content/posts.ts";
-  import { ABOUT, DECISIONS, TOOLS, WRITING_INTRO } from "#lib/content/site.ts";
+  import { ABOUT, DECISIONS, PROJECTS, TOOLS, WRITING_INTRO } from "#lib/content/site.ts";
 
   let { data } = $props();
 
@@ -34,9 +34,11 @@
 <div class="sections">
   <VideoStage />
 
-  <section id="work" aria-label="Selected work">
-    <WorkCarousel onopen={(id, from) => dialog?.open(id, from)} />
-  </section>
+  {#if PROJECTS.length > 0}
+    <section id="work" aria-label="Selected work">
+      <WorkCarousel onopen={(id, from) => dialog?.open(id, from)} />
+    </section>
+  {/if}
 
   <section class="col-text about" aria-labelledby="about-h">
     <h2 id="about-h" class="label-mono" data-reveal use:inview>About</h2>
@@ -170,7 +172,7 @@
   .writing-foot { display: grid; gap: 20px; justify-items: start; }
   .writing-foot p { margin: 0; }
   .muted { color: var(--fg-muted); }
-  .tools { display: grid; gap: 16px; justify-items: start; }
+  .tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; justify-items: start; }
   .tools h2 { margin: 0; }
   .tool-list {
     display: flex;
@@ -180,9 +182,10 @@
     padding: 0;
     list-style: none;
   }
-  .tool-list li { display: inline-flex; font-size: 15px; line-height: 1.4; }
+  .tool-list li { display: inline-flex; max-width: 100%; font-size: 15px; line-height: 1.4; }
   /* the pill bleeds 8 px past the text so names stay on the column edge; 29 px tall hit area */
   .tool-list :global(.tool) {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -191,7 +194,11 @@
     border-radius: var(--radius-button);
     color: var(--fg-default);
     text-decoration: none;
+    white-space: normal;
     transition: background-color var(--dur-hover) var(--ease-out), scale var(--dur-release) var(--ease-out);
+  }
+  @media (pointer: coarse) {
+    .tool-list :global(.tool::before) { content: ""; position: absolute; inset: -6px -4px; }
   }
   .tool-list :global(.tool:active) { scale: 0.96; transition-duration: var(--dur-press); }
   @media (hover: hover) and (pointer: fine) {

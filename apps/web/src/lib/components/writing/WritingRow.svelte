@@ -132,7 +132,7 @@
     transition: box-shadow var(--dur-card) var(--ease-out), scale var(--dur-release) var(--ease-out);
   }
   .art { flex: 1; min-height: 0; padding: 28px 28px 8px; }
-  .text { display: grid; gap: 6px; padding: 0 24px 24px; }
+  .text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 0 24px 24px; }
   .title {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -162,4 +162,7 @@
     .card:hover { translate: 0 -6px; scale: 1.02; }
   }
   .card:has(a):active { scale: 0.99; transition-duration: var(--dur-press); }
+  @media (prefers-reduced-motion: reduce) {
+    .card:has(a):active { scale: 1; }
+  }
 </style>

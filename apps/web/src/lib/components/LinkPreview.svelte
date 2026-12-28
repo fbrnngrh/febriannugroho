@@ -2,6 +2,7 @@
   // when the last preview closed: sweeping along a row of links opens the next one instantly (warm tooltips)
   let lastClose = 0;
   const WARM_MS = 300;
+  const HOVER_DELAY_MS = 120;
 </script>
 
 <script lang="ts">
@@ -75,10 +76,25 @@
 
   function show(via: "hover" | "focus") {
     place();
-    warm = !open && performance.now() - lastClose < WARM_MS;
+    warm = !open && (via === "focus" || performance.now() - lastClose < WARM_MS);
     dismissed = false;
     if (via === "hover") hover = true;
     else focus = true;
+  }
+
+  let intent: ReturnType<typeof setTimeout> | undefined;
+  $effect(() => () => clearTimeout(intent));
+
+  function enter(e: PointerEvent) {
+    if (e.pointerType !== "mouse" || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    clearTimeout(intent);
+    if (open || performance.now() - lastClose < WARM_MS) show("hover");
+    else intent = setTimeout(() => show("hover"), HOVER_DELAY_MS);
+  }
+
+  function leave() {
+    clearTimeout(intent);
+    hover = false;
   }
 
   function follow() {
@@ -97,10 +113,8 @@
   class="wrap"
   role="presentation"
   bind:this={wrap}
-  onpointerenter={(e) => {
-    if (e.pointerType === "mouse" && matchMedia("(hover: hover) and (pointer: fine)").matches) show("hover");
-  }}
-  onpointerleave={() => (hover = false)}
+  onpointerenter={enter}
+  onpointerleave={leave}
 >
   <a
     {href}

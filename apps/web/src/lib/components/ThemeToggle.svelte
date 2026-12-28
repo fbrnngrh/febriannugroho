@@ -14,6 +14,7 @@
     // disableTransitionOnChange: no transitions for the frame the theme flips (04-motion.md §11)
     root.classList.add("theme-switching");
     isDark = root.classList.toggle("dark");
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = getComputedStyle(root).getPropertyValue("--bg-page").trim();
     try {
       localStorage.setItem("theme", isDark ? "dark" : "light");
     } catch {}

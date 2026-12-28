@@ -406,17 +406,15 @@
       <li><span class="ln dashed"></span>retro: findings become new checks</li>
       <li><span class="ln green"></span>pass</li>
     </ul>
-    {#if !reduced}
-      <button
-        type="button"
-        class="icon-button map-pause"
-        aria-label={paused ? "Play fleet animation" : "Pause fleet animation"}
-        aria-pressed={paused}
-        onclick={() => (paused = !paused)}
-      >
-        <Icon name={paused ? "play" : "pause"} size={12} />
-      </button>
-    {/if}
+    <button
+      type="button"
+      class="icon-button map-pause"
+      aria-label={paused ? "Play fleet animation" : "Pause fleet animation"}
+      aria-pressed={paused}
+      onclick={() => (paused = !paused)}
+    >
+      <Icon name={paused ? "play" : "pause"} size={12} />
+    </button>
   </div>
 
   <dialog
@@ -686,6 +684,7 @@
     color: var(--fg-default);
     box-shadow: var(--shadow-modal);
     display: none;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     opacity: 0;
     scale: 0.98;
@@ -735,17 +734,18 @@
   }
   .grab { display: none; width: 36px; height: 4px; margin: 0 auto; border-radius: 2px; background: var(--line-soft); }
   @media (max-width: 767.98px) {
-    .grab { display: block; }
+    .grab { display: block; position: relative; }
+    .grab::after { content: ""; position: absolute; inset: -16px -40vw -12px; }
   }
   .c-head { display: flex; align-items: center; gap: 12px; }
   .c-head h3 { margin: 0; font-size: 16px; font-weight: 600; }
   .c-head h3:focus { outline: none; }
-  .c-close { margin-left: auto; }
+  .c-close { flex: none; margin-left: auto; }
   .c-close::after { content: ""; position: absolute; inset: -6px; }
   .c-text { margin: 0; font-size: 14px; line-height: 1.5; }
   .muted { color: var(--fg-muted); }
   .c-facts { display: grid; gap: 4px; margin: 0; font-size: 13px; }
-  .c-facts div { display: grid; grid-template-columns: 56px 1fr; gap: 8px; }
+  .c-facts div { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; }
   .c-facts dt { color: var(--fg-muted); }
   .c-facts dd { margin: 0; }
   .c-run {
@@ -764,12 +764,15 @@
     .top { grid-template-columns: 1fr; justify-items: stretch; }
     .h-link { justify-self: center; width: 1px; height: 28px; margin: 0; }
     .h-link::after { left: 8px; bottom: auto; top: 50%; translate: 0 -50%; }
-    .agents { grid-template-columns: 1fr 1fr; }
+    .agents { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .branch { grid-template-columns: 1fr 1fr; }
     .branch, .merge { grid-template-columns: 1fr 1fr; }
   }
+  @media (max-width: 359.98px) {
+    .agents :global(.open-ic) { display: none; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .pk { display: none; }
+    .pk, .map-pause { display: none; }
     button.node:active { scale: 1; }
     .agent-card, .agent-card[open] { scale: 1; translate: 0 0; transition-property: opacity, display, overlay; }
     .agent-card { opacity: 0; }
