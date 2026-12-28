@@ -291,6 +291,7 @@
     bottom: 0;
     width: min(208px + 32px, calc(100vw - 32px));
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
     padding: 16px;
     border: 1px solid transparent;
@@ -314,7 +315,9 @@
   .card[data-open="true"] ~ .trigger { visibility: hidden; }
 
   .head { display: flex; align-items: center; gap: 10px; }
+  .head > div { min-width: 0; overflow-wrap: anywhere; }
   .photo {
+    flex: none;
     width: 40px;
     height: 40px;
     border-radius: 50%;

@@ -10,6 +10,7 @@
 
 <style>
   .arrow-link {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -22,6 +23,9 @@
     transition: border-color var(--dur-hover) var(--ease-out), opacity var(--dur-press) var(--ease-out);
   }
   .sm { font-size: 13px; }
+  @media (pointer: coarse) {
+    .arrow-link::before { content: ""; position: absolute; inset: -10px -8px; }
+  }
   .arrow-link:active { opacity: 0.64; }
   @media (hover: hover) and (pointer: fine) {
     .arrow-link:hover { border-color: var(--fg-default); }

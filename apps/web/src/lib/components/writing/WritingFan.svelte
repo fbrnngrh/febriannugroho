@@ -341,7 +341,7 @@
     {/each}
   </div>
 
-  <div class="controls">
+  <div class="controls" hidden={n < 2}>
     <button
       type="button"
       class="icon-button nav"
@@ -418,7 +418,7 @@
     .post-card[data-front]:hover { translate: 0 -4px; }
   }
   .art { flex: 1; padding: 24px 28px 8px; min-height: 0; }
-  .text { display: grid; gap: 4px; padding: 0 22px 22px; }
+  .text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 0 22px 22px; }
   .title {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -445,6 +445,7 @@
     gap: 16px;
     margin-top: 20px;
   }
+  .controls[hidden] { display: none; }
   .nav { width: 40px; height: 40px; border-radius: 20px; }
   .count { min-width: 6ch; text-align: center; font-variant-numeric: tabular-nums; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -20,7 +20,7 @@
 </div>
 
 <style>
-  .page { display: grid; gap: 12px; justify-items: start; padding-top: 160px; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; justify-items: start; padding-top: 160px; }
   h1 { margin: 8px 0 0; font-size: 32px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
   p { margin: 0; color: var(--fg-muted); }
   @media (max-width: 767.98px) {

@@ -28,11 +28,11 @@
     <h2 id="compose-h" class="label-mono">Or write it here</h2>
     <label>
       <span>Your name</span>
-      <input bind:value={name} name="name" autocomplete="name" required />
+      <input bind:value={name} name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" required />
     </label>
     <label>
       <span>Your email</span>
-      <input bind:value={email} name="email" type="email" autocomplete="email" required />
+      <input bind:value={email} name="email" type="email" autocomplete="email" autocapitalize="none" enterkeyhint="next" required />
     </label>
     <label>
       <span>Message</span>
@@ -44,7 +44,7 @@
 </div>
 
 <style>
-  .page { display: grid; gap: 40px; justify-items: start; padding-top: 160px; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; justify-items: start; padding-top: 160px; }
   .form { display: grid; gap: 16px; width: 100%; }
   h2 { margin: 0; font-weight: 400; }
   label { display: grid; gap: 6px; font-size: 13px; color: var(--fg-secondary); }
@@ -69,7 +69,10 @@
     background: var(--surface-inverse);
     color: var(--fg-on-inverse);
     font: 500 14px/1 var(--font-sans);
-    transition: scale var(--dur-release) var(--ease-out);
+    transition: scale var(--dur-release) var(--ease-out), background-color var(--dur-card) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .submit:hover { background: color-mix(in srgb, var(--surface-inverse) 88%, var(--bg-page)); }
   }
   .submit:active { scale: 0.96; transition-duration: var(--dur-press); }
   .status { margin: 0; min-height: 1.4em; font-size: 13px; color: var(--fg-muted); }

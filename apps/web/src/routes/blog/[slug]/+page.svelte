@@ -175,10 +175,11 @@
 </article>
 
 <style>
-  .article { padding-top: 160px; display: grid; gap: 40px; }
-  .head { display: grid; gap: 12px; justify-items: start; }
+  .article { padding-top: 160px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; justify-items: start; }
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font: 12px/1.4 var(--font-mono); color: var(--fg-muted); }
   .shipping { background: var(--ci-subtle); color: var(--ci-text); }
+  .head > * { max-width: 100%; }
   h1 { margin: 0; font-size: 32px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
   .lead { margin: 0; font-size: 19px; line-height: 1.5; color: var(--fg-muted); }
   .cover { border-radius: var(--radius-card); overflow: hidden; }
@@ -192,7 +193,7 @@
     box-shadow: var(--shadow-ring-1);
   }
   .art-cover :global(.art) { width: auto; height: 100%; max-width: 100%; }
-  .body { position: relative; display: grid; gap: 32px; justify-items: start; }
+  .body { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; justify-items: start; }
   .toc { display: none; }
   @media (min-width: 1100px) {
     .toc {
@@ -228,12 +229,15 @@
   .prose :global(h3) { margin: 32px 0 8px; font-size: 17px; font-weight: 600; }
   .prose :global(a) { color: var(--blue-text); text-underline-offset: 0.2em; }
   .prose :global(ul), .prose :global(ol) { margin: 0 0 20px; padding-left: 20px; }
+  .prose :global(ul) { list-style: disc; }
+  .prose :global(ol) { list-style: decimal; }
+  .prose :global(li::marker) { color: var(--fg-muted); }
   .prose :global(li) { margin: 6px 0; }
   .prose :global(:not(pre) > code) { padding: 1px 5px; border-radius: 5px; background: var(--surface-muted); font-size: 0.875em; }
   .prose :global(pre) {
     position: relative;
     margin: 24px 0;
-    padding: 16px;
+    padding: 48px 16px 16px;
     border-radius: 12px;
     background: var(--surface-muted);
     overflow-x: auto;
@@ -241,8 +245,10 @@
     line-height: 1.6;
   }
   .prose :global(pre code) { font-family: var(--font-mono); font-variant-ligatures: none; }
-  .prose :global(.copy-slot) { position: sticky; left: 0; float: right; margin: -6px -6px 0 8px; }
+  .prose :global(.copy-slot) { position: sticky; left: 0; display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 12px; height: 0; translate: 0 -38px; }
   .prose :global(blockquote) { margin: 24px 0; padding: 0 0 0 16px; border-left: 2px solid var(--line-soft); color: var(--fg-muted); }
+  .prose :global(table) { display: block; width: fit-content; max-width: 100%; margin: 24px 0; overflow-x: auto; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+  .prose :global(:is(th, td)) { padding: 8px 16px 8px 0; border-bottom: 1px solid var(--border-default); text-align: left; vertical-align: top; }
   .prose :global(img) { max-width: 100%; height: auto; border-radius: 12px; }
   @media (min-width: 768px) {
     .prose { font-size: 17px; }
@@ -252,6 +258,7 @@
   .next { width: 100%; margin-top: 16px; }
   .next-card {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 4px;
     padding: 16px;
     border-radius: 14px;
@@ -260,7 +267,8 @@
     text-decoration: none;
   }
   .planned { box-shadow: var(--shadow-ring-1); }
-  .next-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; }
+  .next-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; overflow-wrap: anywhere; }
+  .next-title :global(svg) { flex: none; }
   @media (max-width: 767.98px) {
     .article { padding-top: 64px; }
     h1 { font-size: 28px; }
