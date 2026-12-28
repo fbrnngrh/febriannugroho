@@ -19,8 +19,10 @@
     line-height: 1.4;
     color: var(--fg-secondary);
   }
+  .status > span:last-child { min-width: 0; overflow-wrap: anywhere; }
   .dot {
     position: relative;
+    flex: none;
     width: 12px;
     height: 12px;
     border-radius: 50%;

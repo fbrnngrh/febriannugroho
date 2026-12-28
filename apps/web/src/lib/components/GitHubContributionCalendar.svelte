@@ -48,7 +48,7 @@
     </div>
     <span class="tip" class:on={tip} style:--x="{tip?.x ?? 0}px" style:--y="{tip?.y ?? 0}px" style:--w="{tip?.w ?? 0}px" aria-hidden="true">{tip?.text ?? ""}</span>
     <div class="foot">
-      <p class="summary"><span class="tabular">{total.toLocaleString("en-US")}</span> contributions in the last 9 months</p>
+      <p class="summary"><span class="tabular">{total.toLocaleString("en-US")}</span> contribution{total === 1 ? "" : "s"} in the last 9 months</p>
       <div class="legend" aria-hidden="true">
         <span>Less</span>
         {#each [0, 1, 2, 3, 4] as l (l)}<span class="cell" data-level={l}></span>{/each}

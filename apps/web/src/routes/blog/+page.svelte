@@ -91,8 +91,8 @@
 </div>
 
 <style>
-  .page { padding-top: 160px; display: grid; gap: 40px; }
-  .head { display: grid; gap: 12px; justify-items: start; }
+  .page { padding-top: 160px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; justify-items: start; }
   h1 { margin: 8px 0 0; font-size: 32px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
   .intro { margin: 0; color: var(--fg-muted); }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -113,11 +113,12 @@
   @media (hover: hover) and (pointer: fine) {
     .filter[aria-pressed="false"]:hover { background: var(--surface-muted); color: var(--fg-default); }
   }
-  .year { display: grid; gap: 8px; }
+  .year { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .year h2 { margin: 0; font-weight: 400; }
-  ul { margin: 0; padding: 0; list-style: none; display: grid; }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); }
   .row {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2px;
     padding: 14px 0;
     border-bottom: 1px solid var(--border-default);
