@@ -7,6 +7,8 @@
 
   let { onopen }: { onopen: (id: ProjectId, from: HTMLElement) => void } = $props();
 
+  const GLIDE_MS = 200;
+
   let track = $state<HTMLUListElement>();
   let atStart = $state(true);
   let atEnd = $state(false);
@@ -32,26 +34,66 @@
   }
 
   // "drag for more": mouse drag scrolls the track; touch uses native scrolling + snap
-  let drag: { x: number; left: number; moved: boolean } | null = null;
+  let drag: { x: number; left: number; moved: boolean; lastX: number; lastT: number; v: number } | null = null;
+  let settling: AbortController | undefined;
+  $effect(() => () => settling?.abort());
   function down(e: PointerEvent) {
     if (e.pointerType !== "mouse" || e.button !== 0 || !track) return;
-    drag = { x: e.clientX, left: track.scrollLeft, moved: false };
+    drag = { x: e.clientX, left: track.scrollLeft, moved: false, lastX: e.clientX, lastT: e.timeStamp, v: 0 };
   }
   function move(e: PointerEvent) {
     if (!drag || !track) return;
     const dx = e.clientX - drag.x;
     if (Math.abs(dx) > 4 && !drag.moved) {
       drag.moved = true;
+      settling?.abort();
+      drag.left = track.scrollLeft + dx;
       track.setPointerCapture(e.pointerId);
       track.classList.add("dragging");
     }
-    if (drag.moved) track.scrollLeft = drag.left - dx;
+    if (!drag.moved) return;
+    track.scrollLeft = drag.left - dx;
+    const dt = e.timeStamp - drag.lastT;
+    if (dt > 0) drag.v = (e.clientX - drag.lastX) / dt;
+    drag.lastX = e.clientX;
+    drag.lastT = e.timeStamp;
   }
-  function up() {
+
+  // the snap grid stays off until the glide ends, or the browser jumps to the nearest card in one frame
+  function settle(list: HTMLUListElement, velocity: number) {
+    const start = parseFloat(getComputedStyle(list).paddingLeft);
+    const max = list.scrollWidth - list.clientWidth;
+    const goal = list.scrollLeft - velocity * GLIDE_MS;
+    const stops = [...list.children].map((li) => Math.min(max, (li as HTMLElement).offsetLeft - start));
+    const stop = stops.reduce((a, b) => (Math.abs(b - goal) < Math.abs(a - goal) ? b : a));
+    settling?.abort();
+    settling = new AbortController();
+    const { signal } = settling;
+    const done = () => settling?.abort();
+    list.classList.add("settling");
+    signal.addEventListener("abort", () => list.classList.remove("settling"));
+    list.addEventListener("scrollend", done, { signal });
+    list.addEventListener("wheel", done, { signal, passive: true });
+    const timer = setTimeout(done, 1000);
+    signal.addEventListener("abort", () => clearTimeout(timer));
+    if (Math.abs(list.scrollLeft - stop) < 1) done();
+    else list.scrollTo({ left: stop, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  }
+
+  function up(e: PointerEvent) {
     if (!track) return;
-    track.classList.remove("dragging");
     // swallow the click that ends a drag
-    if (drag?.moved) track.addEventListener("click", (ev) => ev.preventDefault(), { capture: true, once: true });
+    if (drag?.moved) {
+      const list = track;
+      const swallow = (ev: Event) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+      };
+      list.addEventListener("click", swallow, { capture: true });
+      setTimeout(() => list.removeEventListener("click", swallow, { capture: true }));
+      settle(list, e.timeStamp - drag.lastT > 80 ? 0 : drag.v);
+    }
+    track.classList.remove("dragging");
     drag = null;
   }
 </script>
@@ -139,7 +181,8 @@
     cursor: grab;
   }
   .track::-webkit-scrollbar { display: none; }
-  .track:global(.dragging) { cursor: grabbing; scroll-snap-type: none; }
+  .track:is(:global(.dragging), :global(.settling)) { scroll-snap-type: none; }
+  .track:global(.dragging) { cursor: grabbing; }
   /* cards reveal together when the list enters (off-screen cards are clipped, so per-card triggers never fire) */
   :global(.js) .track li { opacity: 0; translate: 0 12px; filter: blur(4px); }
   :global(.js) .track:global(.revealed) li {

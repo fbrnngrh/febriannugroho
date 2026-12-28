@@ -17,7 +17,7 @@ export function sheetDrag(onDismiss: () => void) {
     let pointerId = -1;
 
     function down(e: PointerEvent) {
-      if (!phone.matches || e.button !== 0) return;
+      if (!e.isPrimary || !phone.matches || e.button !== 0) return;
       const target = e.target as HTMLElement;
       if (target.closest("a, button, input, [data-no-drag]")) return;
       // let the content scroll first; only drag from the top of the scroll area

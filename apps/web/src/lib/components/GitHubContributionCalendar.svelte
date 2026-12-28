@@ -12,6 +12,7 @@
 
   // One tooltip for the whole grid (event delegation): it fades in once, then jumps between cells
   // without animating again (a tooltip already open answers the next hover instantly).
+  let tipOn = $state(false);
   let tip = $state<{ text: string; x: number; y: number; w: number } | null>(null);
   let box = $state<HTMLElement>();
   const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -31,6 +32,7 @@
       y: c.top - b.top,
       w: b.width,
     };
+    tipOn = true;
   }
 </script>
 
@@ -43,7 +45,7 @@
   </div>
   {#if hasData}
     <!-- decorative: the total below is the accessible summary; the per-day tooltip is a pointer extra -->
-    <div class="grid" aria-hidden="true" onpointerover={point} onpointerleave={() => (tip = null)}>
+    <div class="grid" aria-hidden="true" onpointerover={point} onpointerleave={() => (tipOn = false)}>
       {#each weeks as week, wi (wi)}
         <div class="col">
           {#each week as [, level], di (di)}
@@ -52,7 +54,7 @@
         </div>
       {/each}
     </div>
-    <span class="tip" class:on={tip} style:--x="{tip?.x ?? 0}px" style:--y="{tip?.y ?? 0}px" style:--w="{tip?.w ?? 0}px" aria-hidden="true">{tip?.text ?? ""}</span>
+    <span class="tip" class:on={tipOn} style:--x="{tip?.x ?? 0}px" style:--y="{tip?.y ?? 0}px" style:--w="{tip?.w ?? 0}px" aria-hidden="true">{tip?.text ?? ""}</span>
     <div class="foot">
       <p class="summary"><span class="tabular">{total.toLocaleString("en-US")}</span> contribution{total === 1 ? "" : "s"} in the last 9 months</p>
       <div class="legend" aria-hidden="true">
