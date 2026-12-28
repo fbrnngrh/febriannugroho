@@ -101,6 +101,7 @@
   .intro { margin: 0; color: var(--fg-muted); }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; }
   .filter {
+    position: relative;
     height: 32px;
     padding: 0 12px;
     border: 1px solid transparent;
@@ -111,6 +112,7 @@
     font-size: 13px;
     transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out), scale var(--dur-release) var(--ease-out);
   }
+  @media (pointer: coarse) { .filter::after { content: ""; position: absolute; inset: -6px -4px; } }
   .filter:active { scale: 0.96; transition-duration: var(--dur-press); }
   @media (prefers-reduced-motion: reduce) { .filter:active { scale: 1; } }
   .filter[aria-pressed="true"] { background: var(--surface-inverse); color: var(--fg-on-inverse); }

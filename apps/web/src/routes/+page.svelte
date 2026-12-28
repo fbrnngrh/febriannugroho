@@ -185,6 +185,7 @@
   .tool-list li { display: inline-flex; max-width: 100%; font-size: 15px; line-height: 1.4; }
   /* the pill bleeds 8 px past the text so names stay on the column edge; 29 px tall hit area */
   .tool-list :global(.tool) {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -195,6 +196,9 @@
     text-decoration: none;
     white-space: normal;
     transition: background-color var(--dur-hover) var(--ease-out), scale var(--dur-release) var(--ease-out);
+  }
+  @media (pointer: coarse) {
+    .tool-list :global(.tool::before) { content: ""; position: absolute; inset: -6px -4px; }
   }
   .tool-list :global(.tool:active) { scale: 0.96; transition-duration: var(--dur-press); }
   @media (hover: hover) and (pointer: fine) {

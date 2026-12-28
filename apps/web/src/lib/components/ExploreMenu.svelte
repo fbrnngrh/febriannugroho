@@ -156,7 +156,7 @@
     display: flex;
     flex-direction: column;
     min-height: 100%;
-    padding: calc(96px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));
+    padding: calc(96px + env(safe-area-inset-top)) var(--gutter) calc(32px + env(safe-area-inset-bottom));
     translate: 0 8px;
     transition: translate var(--dur-menu-out) var(--ease-out);
   }

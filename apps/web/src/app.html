@@ -5,6 +5,7 @@
     <link rel="icon" href="%sveltekit.assets%/images/profile-photo-2.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fcfcfc" />
     <script>
       // Before paint: reveal-hidden states only apply when JS runs, and the theme class is set without a flash.
       (function () {
@@ -15,12 +16,13 @@
         try { stored = localStorage.getItem("theme"); } catch (e) {}
         if (stored === "dark" || (!stored && matchMedia("(prefers-color-scheme: dark)").matches)) {
           root.classList.add("dark");
+          document.querySelector('meta[name="theme-color"]').content = "#0e0e0f";
         }
       })();
     </script>
     %sveltekit.head%
   </head>
-  <body data-sveltekit-preload-data="hover">
+  <body data-sveltekit-preload-data="hover" ontouchstart="">
     <div style="display: contents">%sveltekit.body%</div>
   </body>
 </html>
