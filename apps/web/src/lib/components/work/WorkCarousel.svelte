@@ -17,6 +17,13 @@
     atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
   }
 
+  $effect(() => {
+    if (!track) return;
+    const ro = new ResizeObserver(update);
+    ro.observe(track);
+    return () => ro.disconnect();
+  });
+
   function page(dir: 1 | -1) {
     if (!track || (dir < 0 && atStart) || (dir > 0 && atEnd)) return;
     const card = track.querySelector("li");
@@ -51,8 +58,8 @@
 
 <div class="work">
   <div class="label-row col-text">
-    <h2 class="label-mono" data-reveal use:inview>Selected work <span class="hint" aria-hidden="true">drag for more</span></h2>
-    <div class="arrows">
+    <h2 class="label-mono" data-reveal use:inview>Selected work <span class="hint" class:off={atStart && atEnd} aria-hidden="true">drag for more</span></h2>
+    <div class="arrows" class:off={atStart && atEnd}>
       <button type="button" class="icon-button" aria-label="Previous project" aria-disabled={atStart} onclick={() => page(-1)}>
         <Icon name="arrow-left" size={14} />
       </button>
@@ -109,6 +116,7 @@
   .label-row h2 { margin: 0; font-weight: 400; }
   .hint { margin-left: 12px; }
   .arrows { display: flex; gap: 12px; }
+  .off { visibility: hidden; }
 
   /* Full-bleed like Molly: the first card starts on the text column's left edge, cards scroll out past
      both screen edges instead of being cut at the column, and the next card peeks on the right. */
@@ -152,6 +160,7 @@
   }
   .work-card {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     width: 100%;
     padding: 0;
@@ -171,7 +180,7 @@
     border-radius: var(--radius-card);
     overflow: hidden;
   }
-  .meta { display: grid; gap: 2px; }
+  .meta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .title {
     display: flex;
     justify-content: space-between;
@@ -179,6 +188,7 @@
     font-size: 15px;
     font-weight: 500;
     line-height: 1.4;
+    overflow-wrap: anywhere;
   }
   .title :global(.expand) { flex: none; margin-top: 2px; color: var(--fg-muted); }
   .desc { font-size: 15px; line-height: 1.4; color: var(--fg-muted); }

@@ -99,7 +99,7 @@
       <header class="col">
         <h2 id="project-title" tabindex="-1" bind:this={heading}>{d.title}</h2>
         <p class="summary">{d.summary}</p>
-        <p class="meta">{d.tag} · {d.meta}{#if d.draft} · Draft{/if}</p>
+        <p class="meta">{d.tag} · {d.meta}{#if d.draft}{" · Draft"}{/if}</p>
       </header>
       <hr class="col" />
       <div class="col prose">
@@ -159,6 +159,7 @@
   .close::after { content: ""; position: absolute; inset: -4px; }
   .content {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     /* max-content: a fixed-height scroller otherwise shrinks the overflow-hidden cover to 0 */
     grid-auto-rows: max-content;
     padding: 96px 48px 48px;
@@ -166,7 +167,7 @@
     overscroll-behavior: contain;
   }
   .col { width: 100%; max-width: 460px; justify-self: center; }
-  header { display: grid; gap: 12px; }
+  header { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
   h2 {
     margin: 0;
     font-size: 24px;

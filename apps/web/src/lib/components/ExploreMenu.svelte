@@ -162,9 +162,10 @@
   }
   dialog.explore[open] .panel { translate: 0 0; transition-duration: var(--dur-menu-in); }
   @starting-style { dialog.explore[open] .panel { translate: 0 8px; } }
-  ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   ul a {
     display: inline-block;
+    max-width: 100%;
     font-size: 44px;
     font-weight: 500;
     line-height: 1.1;

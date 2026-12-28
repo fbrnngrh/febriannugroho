@@ -46,7 +46,7 @@
 </div>
 
 <style>
-  .page { display: grid; gap: 40px; justify-items: start; padding-top: 160px; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; justify-items: start; padding-top: 160px; }
   .form { display: grid; gap: 16px; width: 100%; }
   h2 { margin: 0; font-weight: 400; }
   label { display: grid; gap: 6px; font-size: 13px; color: var(--fg-secondary); }
