@@ -19,7 +19,10 @@
     tick().then(() => document.documentElement.classList.remove("filtering"));
   });
 
+  let settled = $state(false);
+
   function select(t: WritingTag) {
+    settled = true;
     const url = new URL(page.url.href);
     if (t === "All") url.searchParams.delete("tag");
     else url.searchParams.set("tag", t.toLowerCase());
@@ -68,7 +71,7 @@
             <ul>
               {#each list as post, i (post.slug)}
                 {@const index = years.slice(0, yi).reduce((n, [, l]) => n + l.length, 0) + i}
-                <li data-reveal use:inview style:--reveal-delay="{index < 6 ? index * 40 : 0}ms">
+                <li data-reveal={settled ? undefined : ""} use:inview style:--reveal-delay="{index < 6 ? index * 40 : 0}ms">
                   {#if post.planned}
                     <div class="row planned">
                       <span class="title">{post.title}</span>

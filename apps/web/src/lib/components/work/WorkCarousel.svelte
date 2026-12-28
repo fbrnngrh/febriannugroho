@@ -82,7 +82,7 @@
       use:inview={{ class: "revealed" }}
     >
       {#each PROJECTS as p, i (p.id)}
-        <li style:--reveal-delay="{[0, 60, 120, 120][i]}ms">
+        <li style:--reveal-delay="{[0, 60][i] ?? 120}ms">
           {#if p.detail}
             <button type="button" class="work-card" onclick={(e) => onopen(p.id, e.currentTarget)} aria-haspopup="dialog">
               <span class="cover-wrap card"><WorkCover project={p} /></span>
@@ -144,8 +144,8 @@
   :global(.js) .track li { opacity: 0; translate: 0 12px; filter: blur(4px); }
   :global(.js) .track:global(.revealed) li {
     opacity: 1;
-    translate: 0 0;
-    filter: blur(0);
+    translate: none;
+    filter: none;
     transition: opacity var(--dur-reveal) var(--ease-out), translate var(--dur-reveal) var(--ease-out), filter var(--dur-reveal) var(--ease-out);
     transition-delay: var(--reveal-delay);
   }

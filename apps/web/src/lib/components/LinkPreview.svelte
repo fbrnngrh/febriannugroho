@@ -75,7 +75,7 @@
 
   function show(via: "hover" | "focus") {
     place();
-    warm = !open && performance.now() - lastClose < WARM_MS;
+    warm = !open && (via === "focus" || performance.now() - lastClose < WARM_MS);
     dismissed = false;
     if (via === "hover") hover = true;
     else focus = true;
