@@ -5,6 +5,7 @@
 
 <script lang="ts">
   import type { Component } from "svelte";
+  import { page } from "$app/state";
   import { STAGE_CHAPTERS } from "#lib/content/site.ts";
   import { EASE_OUT, cubicBezier, prefersReducedMotion } from "#lib/motion.ts";
   import ArrowLink from "../ArrowLink.svelte";
@@ -65,7 +66,8 @@
   let remaining = durationOf(START);
 
   const stopped = $derived(paused || focusHold);
-  const running = $derived(!still && !stopped && visible && !tabHidden);
+  const covered = $derived(!!page.state.project || !!page.state.explore);
+  const running = $derived(!still && !stopped && visible && !tabHidden && !covered);
   const chapter = $derived(SHOTS[index]!.chapter);
   const current = $derived(STAGE_CHAPTERS[chapter]!);
   const Scene = $derived(SHOTS[index]!.scene);
@@ -355,6 +357,7 @@
   @media (prefers-reduced-motion: reduce) {
     :global(.js) .inner:not(.seen) { scale: 1; }
     .inner { transition: opacity 200ms ease-out; }
+    .frame:active { scale: 1; }
   }
 
   @media (max-width: 767.98px) {

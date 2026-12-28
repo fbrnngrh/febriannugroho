@@ -149,4 +149,7 @@
     .card:hover { translate: 0 -4px; }
   }
   .card:has(a):active { scale: 0.99; transition-duration: var(--dur-press); }
+  @media (prefers-reduced-motion: reduce) {
+    .card:has(a):active { scale: 1; }
+  }
 </style>
