@@ -224,7 +224,7 @@
     position: relative;
     display: grid;
     place-items: center;
-    min-height: 100dvh;
+    min-height: 100svh;
     padding-inline: var(--gutter);
     z-index: 1;
   }

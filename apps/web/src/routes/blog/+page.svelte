@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from "svelte";
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
   import { inview } from "#lib/actions/inview.ts";
@@ -15,6 +16,7 @@
     // client-only: prerendered pages can't read search params
     const q = page.url.searchParams.get("tag");
     tag = WRITING_FILTERS.find((f) => f.toLowerCase() === q?.toLowerCase()) ?? "All";
+    tick().then(() => document.documentElement.classList.remove("filtering"));
   });
 
   function select(t: WritingTag) {
@@ -53,40 +55,42 @@
       {/each}
     </div>
 
-    {#if filtered.length === 0}
-      <div class="empty">
-        <p>No posts in {tag} yet.</p>
-        <button type="button" class="chip-button" onclick={() => select("All")}>Show all posts</button>
-      </div>
-    {:else}
-      {#each years as [year, list], yi (year)}
-        <section class="year" aria-labelledby="y-{year}">
-          <h2 id="y-{year}" class="label-mono">{year}</h2>
-          <ul>
-            {#each list as post, i (post.slug)}
-              {@const index = years.slice(0, yi).reduce((n, [, l]) => n + l.length, 0) + i}
-              <li data-reveal use:inview style:--reveal-delay="{index < 6 ? index * 40 : 0}ms">
-                {#if post.planned}
-                  <div class="row planned">
-                    <span class="title">{post.title}</span>
-                    <span class="desc">{post.description}</span>
-                    <span class="meta">{shortReadingTime(post.readingTime)} · {formatDate(post.date, "short")} · coming soon</span>
-                  </div>
-                {:else}
-                  <a class="row" href={postHref(post.slug)}>
-                    <span class="title">{post.title}</span>
-                    <span class="desc">{post.description}</span>
-                    <span class="meta"
-                      >{shortReadingTime(post.readingTime)} · <time datetime={post.date}>{formatDate(post.date, "short")}</time></span
-                    >
-                  </a>
-                {/if}
-              </li>
-            {/each}
-          </ul>
-        </section>
-      {/each}
-    {/if}
+    <div class="post-list">
+      {#if filtered.length === 0}
+        <div class="empty">
+          <p>No posts in {tag} yet.</p>
+          <button type="button" class="chip-button" onclick={() => select("All")}>Show all posts</button>
+        </div>
+      {:else}
+        {#each years as [year, list], yi (year)}
+          <section class="year" aria-labelledby="y-{year}">
+            <h2 id="y-{year}" class="label-mono">{year}</h2>
+            <ul>
+              {#each list as post, i (post.slug)}
+                {@const index = years.slice(0, yi).reduce((n, [, l]) => n + l.length, 0) + i}
+                <li data-reveal use:inview style:--reveal-delay="{index < 6 ? index * 40 : 0}ms">
+                  {#if post.planned}
+                    <div class="row planned">
+                      <span class="title">{post.title}</span>
+                      <span class="desc">{post.description}</span>
+                      <span class="meta">{shortReadingTime(post.readingTime)} · {formatDate(post.date, "short")} · coming soon</span>
+                    </div>
+                  {:else}
+                    <a class="row" href={postHref(post.slug)}>
+                      <span class="title">{post.title}</span>
+                      <span class="desc">{post.description}</span>
+                      <span class="meta"
+                        >{shortReadingTime(post.readingTime)} · <time datetime={post.date}>{formatDate(post.date, "short")}</time></span
+                      >
+                    </a>
+                  {/if}
+                </li>
+              {/each}
+            </ul>
+          </section>
+        {/each}
+      {/if}
+    </div>
   {/if}
 </div>
 
@@ -113,6 +117,7 @@
   @media (hover: hover) and (pointer: fine) {
     .filter[aria-pressed="false"]:hover { background: var(--surface-muted); color: var(--fg-default); }
   }
+  .post-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .year { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .year h2 { margin: 0; font-weight: 400; }
   ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); }

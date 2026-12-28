@@ -186,6 +186,13 @@
           {/if}
         </div>
       {/key}
+      {#each STAGE_CHAPTERS as c (c.id)}
+        <div class="caption-text sizer" aria-hidden="true" inert>
+          <p class="cap-title">{c.title}</p>
+          <p class="cap-body">{c.caption}</p>
+          {#if "link" in c}<ArrowLink href={c.link.href} label={c.link.label} size="sm" />{/if}
+        </div>
+      {/each}
     </div>
   </div>
 </section>
@@ -211,7 +218,7 @@
   @keyframes glow-wake { from { opacity: 0; } }
 
   .glows {
-    --reach: 90dvh; /* how far the glow climbs above the stage */
+    --reach: 90svh; /* how far the glow climbs above the stage */
     --cy: calc(var(--reach) + 380px); /* about the card's centre */
     position: absolute;
     inset: calc(-1 * var(--reach)) 0 -240px;
@@ -225,7 +232,7 @@
   }
   @media (max-width: 767.98px) {
     /* phones: wider than the screen so it reads as a wash, not a column; the screen edge is the edge */
-    .glows { --rx: 90%; --reach: 55dvh; --cy: calc(var(--reach) + 200px); bottom: -140px; mask-image: linear-gradient(to top, transparent, #000 200px); }
+    .glows { --rx: 90%; --reach: 55svh; --cy: calc(var(--reach) + 200px); bottom: -140px; mask-image: linear-gradient(to top, transparent, #000 200px); }
   }
 
   .frame {
@@ -314,6 +321,7 @@
 
   .caption { display: grid; margin-top: 16px; }
   .caption-text { grid-area: 1 / 1; display: grid; gap: 4px; justify-items: start; align-content: start; max-width: 380px; }
+  .sizer { visibility: hidden; }
   .cap-title { margin: 0; font-size: 13px; font-weight: 500; line-height: 1.4; }
   .cap-body { margin: 0 0 6px; font-size: 13px; line-height: 1.4; color: var(--fg-muted); }
 
