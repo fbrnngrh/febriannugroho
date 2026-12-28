@@ -406,17 +406,15 @@
       <li><span class="ln dashed"></span>retro: findings become new checks</li>
       <li><span class="ln green"></span>pass</li>
     </ul>
-    {#if !reduced}
-      <button
-        type="button"
-        class="icon-button map-pause"
-        aria-label={paused ? "Play fleet animation" : "Pause fleet animation"}
-        aria-pressed={paused}
-        onclick={() => (paused = !paused)}
-      >
-        <Icon name={paused ? "play" : "pause"} size={12} />
-      </button>
-    {/if}
+    <button
+      type="button"
+      class="icon-button map-pause"
+      aria-label={paused ? "Play fleet animation" : "Pause fleet animation"}
+      aria-pressed={paused}
+      onclick={() => (paused = !paused)}
+    >
+      <Icon name={paused ? "play" : "pause"} size={12} />
+    </button>
   </div>
 
   <dialog
@@ -773,7 +771,7 @@
     .agents :global(.open-ic) { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .pk { display: none; }
+    .pk, .map-pause { display: none; }
     button.node:active { scale: 1; }
     .agent-card, .agent-card[open] { scale: 1; translate: 0 0; transition-property: opacity, display, overlay; }
     .agent-card { opacity: 0; }

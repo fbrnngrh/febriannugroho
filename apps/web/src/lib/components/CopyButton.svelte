@@ -43,7 +43,10 @@
     <span class="swap" class:on={state !== "copied"}><Icon name="copy" size={14} /></span>
     <span class="swap" class:on={state === "copied"}><Icon name="check" size={14} /></span>
   </span>
-  <span>{state === "copied" ? "Copied" : label}</span>
+  <span class="labels">
+    <span class:off={state === "copied"}>{label}</span>
+    <span class:off={state !== "copied"}>Copied</span>
+  </span>
 </button>
 <span class={state === "failed" ? "fail" : "sr-only"} role="status">
   {state === "copied" ? "Copied" : state === "failed" ? variant === "code" ? "Couldn't copy. Select the text to copy it." : "Couldn't copy. Select the address to copy it." : ""}
@@ -56,6 +59,9 @@
     padding: 0 8px;
     font-size: 12px;
   }
+  .labels { display: grid; text-align: left; }
+  .labels > span { grid-area: 1 / 1; }
+  .off { visibility: hidden; }
   .icon {
     display: grid;
     width: 14px;
